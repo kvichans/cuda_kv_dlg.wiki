@@ -1,10 +1,10 @@
 Содержание
-- [Декларативные описания](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/_edit#Декларативные-описания)
-   - [Описание одного контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/_edit#Описание-одного-контрола)
-      - [Имена атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/_edit#Имена-атрибутов-контрола)
-      - [Значения атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/_edit#Значения-атрибутов-контрола)
-      - [Расчет позиции](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/_edit#Расчет-позиции)
-- [Процедурный способ извлечения состояния контролов/формы](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/_edit#Процедурный-способ-извлечения-состояния-контроловформы)
+- [Декларативные описания](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/#Декларативные-описания)
+   - [Описание одного контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/#Описание-одного-контрола)
+      - [Имена атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/#Имена-атрибутов-контрола)
+      - [Значения атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/#Значения-атрибутов-контрола)
+      - [Расчет позиции](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/#Расчет-позиции)
+- [Процедурный способ извлечения состояния контролов/формы](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29/#Процедурный-способ-извлечения-состояния-контролов/формы)
 
 # Декларативные описания
 Декларативное описание применяется в конструкторе
