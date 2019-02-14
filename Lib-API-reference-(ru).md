@@ -6,20 +6,21 @@ DlgAg(ctrls=[(cid,dict(...)),...], form=dict(...))
 Каждый контрол должен иметь уникальное имя - `cid`. Все имена должны быть разными.
 Кроме этих ограничений описания совершенно свободны. Если ключ не указывает на какое-то свойство контрола/формы, он пропускается.
 
-Еще декларативное описание применяется в обработчиках событий, чтобы изменять контролы/форму: либо при вызове `ag.update()`, либо в возвращаемом словаре:
+Еще декларативное описание применяется в обработчиках событий, чтобы изменять контролы/форму: при вызове `ag.update()` или в возвращаемом словаре:
 ```python
 def(cid, ag, data=''):
     ag.update(ctrls=[(cid,dict(...)),...], form=dict(...))
     return dict(ctrls=[(cid,dict(...)),...], form=dict(...))
 ```
-На описание внутри обработчиков есть дополнительное ограничение - можно ссылаться только на существующие контролы. Ссылки на новые контролы приводят к ошибкам. Изменения типов игнорируются.
+На *описания* внутри обработчиков есть дополнительное ограничение - можно ссылаться только на существующие контролы. Ссылки на новые контролы приводят к ошибкам. Изменения типов игнорируются.
 
 ## Описание одного контрола.
 Это всегда пара `(cid, dict(...))` из уникального имени и словаря атрибутов.
 
 ### Имена атрибутов контрола 
-- [свойства](http://wiki.freepascal.org/CudaText_API#Control_properties) и [события](http://wiki.freepascal.org/CudaText_API#Control_events) из API CudaText
-- дополнительные ключи от обертки
+Ожидаются следующие имена:
+- [Свойства](http://wiki.freepascal.org/CudaText_API#Control_properties) и [события](http://wiki.freepascal.org/CudaText_API#Control_events) из API CudaText.
+- Дополнительные ключи от *обертки*
    - сокращения: `tp`=`type`, `cols`=`columns`, `ali`=`align`, `sto`=`tab_stop`, `tor`=`tab_order`,
    - для расчета позиции: `t`, `b`, `l`, `r`, `tid` ([подробности]()),
    - *внятные* имена для *хитрых* настроек: 
@@ -43,48 +44,41 @@ def(cid, ag, data=''):
 1. Если ожидается значение численного или логического типа, то обертка не влияет на него.
 2. Типы контролов, то есть значения атрибута `type` или `tp` могут писаться как в [API](http://wiki.freepascal.org/CudaText_API#Types_2), либо в виде сокращений:
 ```
-labl - label
-lilb - linklabel
-edit - edit
-edtp - edit_pwd
-sped - spinedit
-memo - memo
-bttn - button
-rdio - radio
-chck - check
-chbt - checkbutton
-chgp - checkgroup
-rdgp - radiogroup
-comb - combo
-cmbr - combo_ro
-libx - listbox
-clbx - checklistbox
-livw - listview
-clvw - checklistview
-tabs - tabs
-clpn - colorpanel
-imag - image
-flbx - filter_listbox
-flvw - filter_listview
-bvel - bevel
-pnel - panel
-grop - group
-splt - splitter
-pags - pages
-trvw - treeview
-edtr - editor
-stbr - statusbar
-btex - button_ex
+labl - label           livw - listview       
+lilb - linklabel       clvw - checklistview  
+edit - edit            tabs - tabs           
+edtp - edit_pwd        clpn - colorpanel     
+sped - spinedit        imag - image          
+memo - memo            flbx - filter_listbox 
+bttn - button          flvw - filter_listview
+rdio - radio           bvel - bevel          
+chck - check           pnel - panel          
+chbt - checkbutton     grop - group          
+chgp - checkgroup      splt - splitter       
+rdgp - radiogroup      pags - pages          
+comb - combo           trvw - treeview       
+cmbr - combo_ro        edtr - editor         
+libx - listbox         stbr - statusbar      
+clbx - checklistbox    btex - button_ex      
 ```
-3. Сложно упакованные значения.
-   - Для `memo` можно задать атрибут `val` как список строк, которые могу содержать `'\t'`.
-   - Для `chgp`/`checkgroup` можно задать атрибут `val` как список строк `'0'` илил `'1'`.
-   - Для `clbx`/`checklistbox` и `clvw`/`checklistview` можно задать атрибут `val` в виде `(7,['0','1',...])`.
-   - Для `livw`/`listview` и `clvw`/`checklistview` можно задать атрибут `items` в виде 
+
+3. Сложные значения.
+   - `val` для `memo` можно задать как список строк (могут содержать `'\t'`).
+   - `val` для `chgp`/`checkgroup` можно задать  как список строк `'0'` или `'1'`.
+   - `val` для `clbx`/`checklistbox` и `clvw`/`checklistview` можно задать в виде `(7,['0','1',...])` - первый элемент пары указывает на индекс выделенного элемента, второй - на расстановку галок.
+   - `items` для `livw`/`listview` и `clvw`/`checklistview` можно задать в виде 
       - ([(name,width),...], [[cell,...],[cell,...],...]) 
       - в первом элементе пары заданы имена и ширины колонок
       - во втором элементе пары заданы значения ячеек по строкам.
-   - `cols`/`columns`
+   - `cols`/`columns` для `livw`/`listview` и `clvw`/`checklistview` можно задать в виде словаря с ключами
+      - `'nm'` - имя колонки,
+      - `'wd'` - ширина,
+      - `'mi'` - минимальная ширина (умолчание 0),
+      - `'ma'` - максимальная ширина (умолчание 0),
+      - `'al'` - выравнивание (из "", "L", "R", "C", умолчание ""),
+      - `'au'` - автоподбор ширины (из True, False, умолчание False),
+      - `'vi'` - видимость (из True, False, умолчание True).
+
 
 # Процедурный способ извлечения состояния контролов/формы
 Посредник, то есть объект типа DlgAg, предоставляет следующие методы опросов
