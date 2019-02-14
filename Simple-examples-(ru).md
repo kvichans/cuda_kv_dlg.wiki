@@ -1,17 +1,21 @@
-### Пример 1.
+# Пример 1.
 Цели: 
-- Отредактировать строку,
-- Перестановка фокуса
-- Выравнивание подписи и редактора
-- Изменение надписи и перемещение для кнопки 
+- Использовать диалог для редактирования строки.
+- Демо настроек для выравнивания подписи и редактора *в одну строку*.
+- Демо при реакции на действия пользователя
+   - перестановка фокуса, 
+   - изменение надписи, 
+   - перемещение кнопки. 
 
-Контролы: `label`, `edit`, `button`
+Примененные контролы: `label`, `edit`, `button`
 
-Демострирует: `tid`, `>`, `def_bttn`, `call`, `update`, `on_exit`, `cattr`, `cval`, `fid`
+Примененные ключи/значения/методы: `tid`, `>`, `def_bttn`, `call`, `update`, `on_exit`, `cattr`, `cval`, `fid`.
+
+Код примера:
 ```python
     def test_1_dlg_ag(self):
-        val4edit    = 'Edit me'
-        print('val4edit=',val4edit)
+        val4edit    = 'Edit me'    # String to edit with dialog
+        print('old val4edit=',val4edit)
         def do_call(cid, ag, data=''):
             if cid=='b1':
                 return    dict(ctrls=[('b1', dict(cap='Renamed'))]
@@ -41,7 +45,7 @@
         ,   form=dict(cap='Try1'                  ,h=150,w=200)
         ,   fid='e1'
         ).show(do_exit)
-        print('val4edit=',val4edit)
+        print('new val4edit=',val4edit)
 ```
 ![default](https://user-images.githubusercontent.com/7419630/52783796-0d544480-3064-11e9-8e13-3d482743f784.png)
 
