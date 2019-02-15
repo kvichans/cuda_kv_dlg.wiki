@@ -5,6 +5,7 @@
       - [Значения атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Значения-атрибутов-контрола)
       - [Расчет позиции](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Расчет-позиции)
 - [Процедурный способ извлечения состояния контролов/формы](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Процедурный-способ-извлечения-состояния-контролов/формы)
+   - [Форматы извлекаемых значений](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Форматы-извлекаемых-значений)
 
 # Декларативные описания
 Декларативное описание применяется в конструкторе
