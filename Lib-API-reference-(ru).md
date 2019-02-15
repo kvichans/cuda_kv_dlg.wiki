@@ -16,7 +16,7 @@ DlgAg(ctrls=[(cid,dict(...)),...], form=dict(...))
 
 Еще декларативное описание применяется в обработчиках событий, чтобы изменять контролы/форму: при вызове `ag.update()` или в возвращаемом словаре:
 ```python
-def(cid, ag, data=''):
+def my_callback(cid, ag, data=''):
     ag.update(ctrls=[(cid,dict(...)),...], form=dict(...))
     return dict(ctrls=[(cid,dict(...)),...], form=dict(...))
 ```
@@ -55,6 +55,7 @@ def(cid, ag, data=''):
 
 ### Значения атрибутов контрола
 1. Если ожидается значение численного или логического типа, то обертка не влияет на него.
+
 2. Типы контролов, то есть значения атрибута `type` или `tp` могут писаться как в [API](http://wiki.freepascal.org/CudaText_API#Types_2), либо в виде сокращений:
 ```
 labl - label           livw - listview       
@@ -91,6 +92,33 @@ clbx - checklistbox    btex - button_ex
       - `'al'` - выравнивание (из "", "L", "R", "C", умолчание ""),
       - `'au'` - автоподбор ширины (из True, False, умолчание False),
       - `'vi'` - видимость (из True, False, умолчание True).
+
+### Обработчики событий
+В штатном API все обработчики имели такие [сигнатуры](http://wiki.freepascal.org/CudaText_API#Callbacks):
+```python
+def my(id_dlg, id_ctl, data=''):...         #function
+class MyClass:
+  def my(self, id_dlg, id_ctl, data=''):... #method
+```
+В таком виде их нельзя примерять в *обертке*. 
+Нужно объявлять по разному для контролов и для формы.
+1. Для [событий контролов](http://wiki.freepascal.org/CudaText_API#Control_events) нужно использовать формат 
+```python
+def my(cid, ag, data=''):...         #function
+class MyClass:
+  def my(self, cid, ag, data=''):... #method
+```
+Здесь
+- cid - уникальное имя контрола, который перехватил событие,
+- ag - экземпляр посредника
+- data - доп. информация к некоторым событиям, например, указание нажатой клавиши для `do_mouse_down`.
+
+2. Для перехвата [событий формы](http://wiki.freepascal.org/CudaText_API#Form_events) нужно использовать формат
+```python
+def my(ag, data=''):...         #function
+class MyClass:
+  def my(self, ag, data=''):...	#method
+```
 
 ### Расчет позиции
 1. Добавленные атрибуты `t`, `b`, `l`, `r` вместе со штатными атрибутами `x`, `y`, `h`, `w` позволяют гибко задавать положения контролов. Например
