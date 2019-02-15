@@ -6,6 +6,6 @@ Contents
 
 Содержание
 1. Обзор cuda_kv_dlg
-2. [Спецификация API посредника](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-(ru))
+2. [API посредника](https://github.com/kvichans/cuda_kv_dlg/wiki/API-reference)
 3. [Простые примеры](https://github.com/kvichans/cuda_kv_dlg/wiki/Simple-examples-(ru))
 4. [Сложные примеры](https://github.com/kvichans/cuda_kv_dlg/wiki/Complex-examples-(ru))
