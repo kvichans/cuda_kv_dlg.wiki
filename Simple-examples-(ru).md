@@ -16,17 +16,17 @@
     def test_1_dlg_ag(self):
         val4edit    = 'Edit me'    # String to edit with dialog
         print('old val4edit=',val4edit)
-        def do_call(cid, ag, data=''):
-            if cid=='b1':
+        def do_call(name, ag, data=''):
+            if name=='b1':
                 return    dict(ctrls=[('b1', dict(cap='Renamed'))]
                               ,fid='b2')
-            if cid=='b2':
+            if name=='b2':
                 x = ag.cattr('b2', 'x')
                 w = ag.cattr('b2', 'w')
                 ag.update(dict(ctrls=[('b2', dict(x=x+20, w=w-40))]
                               ,fid='b3'))
                 return []
-            if cid=='b3':
+            if name=='b3':
                 app.msg_box('Ask something', app.MB_OKCANCEL)
                 return None # Close dlg
             return []
@@ -65,10 +65,10 @@
 3. Автоматическое выравнивание подписи `here` и строки `Edit me`: 
    - у редактора `e1` вместо `y` задан атрибут `t`,
    - у подписи `l1` вместо `y` задан атрибут `tid`, который указывает на `e1`.
-4. Перехват события: `call` для кнопок вместо `on_change`.
+4. Перехват события: `on` для кнопок вместо `on_change`.
 5. Два способа обновить диалог в реакции на событие (структура описаний не зависит от способа):
-   - вызывать `ag.update` с описанием изменений (см `cid=='b2'`),
-   - вернуть описания изменений (см `cid=='b1'`).
+   - вызывать `ag.update` с описанием изменений (см `name=='b2'`),
+   - вернуть описания изменений (см `name=='b1'`).
 
 # Пример 2
 Цель: трансляция кода *с оберткой* в код, состоящий только из вызовов штатного API.
