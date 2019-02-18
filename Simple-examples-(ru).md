@@ -35,12 +35,12 @@
             val4edit = ag.cval('e1')
         DlgAg(
             ctrls=[0
-   ,('b1',dict(tp='bttn',cap='Re&name me' ,x=0  ,y=  0      ,w=200  ,call=do_call))
+   ,('b1',dict(tp='bttn',cap='Re&name me' ,x=0  ,y=  0      ,w=200  ,on=do_call))
    ,('l1',dict(tp='labl',cap='>he&re'     ,x=0  ,tid='e1'   ,w= 50))
    ,('e1',dict(tp='edit',val=val4edit     ,x=50 ,t= 30      ,w=150))
-   ,('b2',dict(tp='bttn',cap='Sh&ort me'  ,x=0  ,y= 60      ,w=200  ,call=do_call))
-   ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200  ,call=do_call))
-   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200  ,call=CB_HIDE   ,def_bttn=1))
+   ,('b2',dict(tp='bttn',cap='Sh&ort me'  ,x=0  ,y= 60      ,w=200  ,on=do_call))
+   ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200  ,on=do_call))
+   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200  ,on=CB_HIDE   ,def_bttn=1))
    ][1:]
         ,   form=dict(cap='Try1'                  ,h=150,w=200)
         ,   fid='e1'
