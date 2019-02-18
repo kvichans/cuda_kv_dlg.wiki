@@ -9,7 +9,7 @@
 
 Примененные контролы: `label`, `edit`, `button`
 
-Примененные ключи/значения/методы: `tid`, `>`, `def_bttn`, `call`, `update`, `on_exit`, `cattr`, `cval`, `fid`.
+Примененные ключи/значения/методы: `tid`, `>`, `def_bttn`, `on`, `update`, `on_exit`, `cattr`, `cval`, `fid`.
 
 Код примера:
 ```python
