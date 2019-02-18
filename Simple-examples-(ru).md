@@ -13,10 +13,12 @@
 
 Код примера:
 ```python
+from cuda_kv_dlg import *
+if __name__ == '__main__' :
     def test_1_dlg_ag(self):
         val4edit    = 'Edit me'    # String to edit with dialog
         print('old val4edit=',val4edit)
-        def do_call(name, ag, data=''):
+        def do_acts(name, ag, data=''):
             if name=='b1':
                 return    dict(ctrls=[('b1', dict(cap='Renamed'))]
                               ,fid='b2')
@@ -35,11 +37,11 @@
             val4edit = ag.cval('e1')
         DlgAg(
             ctrls=[0
-   ,('b1',dict(tp='bttn',cap='Re&name me' ,x=0  ,y=  0      ,w=200  ,on=do_call))
+   ,('b1',dict(tp='bttn',cap='Re&name me' ,x=0  ,y=  0      ,w=200  ,on=do_acts))
    ,('l1',dict(tp='labl',cap='>he&re'     ,x=0  ,tid='e1'   ,w= 50))
    ,('e1',dict(tp='edit',val=val4edit     ,x=50 ,t= 30      ,w=150))
-   ,('b2',dict(tp='bttn',cap='Sh&ort me'  ,x=0  ,y= 60      ,w=200  ,on=do_call))
-   ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200  ,on=do_call))
+   ,('b2',dict(tp='bttn',cap='Sh&ort me'  ,x=0  ,y= 60      ,w=200  ,on=do_acts))
+   ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200  ,on=do_acts))
    ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200  ,on=CB_HIDE   ,def_bttn=1))
    ][1:]
         ,   form=dict(cap='Try1'                  ,h=150,w=200)
@@ -77,6 +79,8 @@
 
 Код примера
 ```python
+from cuda_kv_dlg import *
+if __name__ == '__main__' :
     def test_ag_repro(self):
         # Tricks: repro code
         DlgAg(
@@ -88,9 +92,9 @@
    ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200))
    ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200,def_bttn=1))
    ][1:]
-        ,form=dict(cap='Demo "repro-code"'   ,h=150      ,w=200)
-        ,fid='e1'    # Start focus
-        ,opts=dict(gen_repro_to_file='repro_ag.py')
+           ,form=dict(cap='Demo "repro-code"'   ,h=150      ,w=200)
+           ,fid='e1'    # Start focus
+           ,opts=dict(gen_repro_to_file='repro_ag.py')
         ).show()
 ```
 при вызове показывает 
