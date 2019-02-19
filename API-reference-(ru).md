@@ -33,6 +33,7 @@ def my_callback(name, ag, data=''):
 - Дополнительные ключи от посредника
    - сокращения: 
       - `tp`=`type`, 
+      - `au`=`autosize`, 
       - `cols`=`columns`, 
       - `ali`=`align`, 
       - `sto`=`tab_stop`, 
@@ -78,8 +79,9 @@ cmbr/combo_ro        edtr/editor
 libx/listbox         stbr/statusbar      
 clbx/checklistbox    btex/button_ex      
 ```
+3. Изменено умолчание для `au`/`autosize`. Штатное API полагает, что умолчание True, посредник - False.
 
-3. Сложные значения.
+4. Сложные значения.
    - `val` для `memo` можно задать как список строк (могут содержать `'\t'`).
    - `val` для `chgp`/`checkgroup` можно задать  как список из `'0'`/`'1'` или из `False`/`True`.
    - `val` для `clbx`/`checklistbox` и `clvw`/`checklistview` можно задать в виде `(7,['0','1',...])`: первый элемент пары указывает на индекс выделенного элемента, второй - на расстановку галок.
