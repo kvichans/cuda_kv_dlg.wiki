@@ -72,7 +72,92 @@ if __name__ == '__main__' :
    - вызывать `ag.update` с описанием изменений (см `name=='b2'`),
    - вернуть описания изменений (см `name=='b1'`).
 
-# Пример 2
+***
+
+# Пример 2. Локальное меню
+Цели: 
+- Использовать посредника для отображения локального меню и реакций на его элементы
+
+Код примера
+```python
+from cuda_kv_dlg import *
+if __name__ == '__main__' :
+    def test_ag_menu():
+        chk     = True
+        act_rd  = 'mr2'
+        def wnen_menu(ag, tag):
+            nonlocal chk, act_rd
+            chk     = not chk   if tag in ('mc1','mc3')                 else chk
+            act_rd  = 'mr1'     if tag=='mr1' else 'mr2' if tag=='mr2'  else act_rd
+            print('wnen_menu: tag=',tag)
+            return None if tag=='m1' else []
+        def do_menu(name, ag, data=''):
+            mn_its = [0
+    ,dict(cap='&Close dialog'   , tag='m1'  , cmd=wnen_menu)
+    ,dict(cap='&Cmd un'         , tag='m2'  , cmd=wnen_menu             , en=False)
+    ,dict(cap='-')
+    ,dict(cap='&Check/mark'     , tag='mc1' , cmd=wnen_menu, mark=('c' if chk else ''))           
+    ,dict(cap='&Check/mark un'  , tag='mc2'                , mark='c'   , en=False)           
+    ,dict(cap='&Check/ch'       , tag='mc3' , cmd=wnen_menu, ch=chk)           
+    ,dict(cap='&Check/ch un'    , tag='mc4'                , ch=True    , en=False)           
+    ,dict(cap='-')
+    ,dict(cap='Radio group'                                             , en=False)
+    ,dict(cap='&mr1: Select me' , tag='mr1' , cmd=wnen_menu, mark=('r' if act_rd=='mr1' else ''))
+    ,dict(cap='&mr2: Select me' , tag='mr2' , cmd=wnen_menu, mark=('r' if act_rd=='mr2' else ''))
+    ,dict(cap='&mr3: Select me' , tag='mr3'                             , en=False)
+    ,dict(cap='-')
+    ,dict(cap='&Sub', sub=
+        [0
+    ,dict(cap='Sub &1'          , tag='s1'  , cmd=wnen_menu)
+    ,dict(cap='-')
+    ,dict(cap='Sub &2'          , tag='s2'  , cmd=wnen_menu)
+        ][1:])
+                    ][1:]
+            where, dx, dy   = ('dxdy', 7+data['x'], 7+data['y']) \
+                                if type(data)==dict else \
+                              ('+h', 0, 0)
+            return ag.show_menu(name
+                , mn_its
+                , where, dx, dy
+                , repro_to_file='test_ag_menu.py' if where=='dxdy' else ''
+            )
+        DlgAg(
+            ctrls=[0
+                ,('b1',dict(tp='bttn'  ,x=0,y=  0  ,w=200           ,cap='RightClick me'
+                    ,on_menu=do_menu))
+                ,('m1',dict(tp='memo'  ,x=0,y= 30  ,w=200   ,h=100  ,val='RightClick \nanywhere \ninside me'
+                    ,on_mouse_down=lambda name, ag, data='':
+                        do_menu(name, ag, data) if 1==data['btn'] else 0))
+                  ][1:]
+        ,   form=dict(cap='Demo "menu"'             ,w=200  ,h=130)
+        ,   fid='b1'    # Start focus
+        ).show()
+```
+Стартовый вид диалога
+
+![image](https://user-images.githubusercontent.com/7419630/53249580-79205800-36c9-11e9-9fb2-f0bfc974f282.png)
+
+Если нажать ПКМ или клавишу ![image](https://user-images.githubusercontent.com/7419630/53249711-d9af9500-36c9-11e9-9f1d-a450b5cfeab3.png) или `Shift+F10`, то под кнопкой появится локальное меню
+
+![image](https://user-images.githubusercontent.com/7419630/53251181-1e88fb00-36cd-11e9-824a-24cbbdcf5673.png)
+
+Если нажать ПКМ внутри многострочного редактора, то это же меню появится чуть правее и ниже курсора
+
+![image](https://user-images.githubusercontent.com/7419630/53251215-352f5200-36cd-11e9-9051-9f6b6478f2cb.png)
+
+Продолжение
+- Если выбрать первый элемент меню, диалог закроется. 
+- Если выбрать элемент `Check/mark` или `Check/ch`, то при следующем отображении *галка* появится/исчезнет.
+- Если выбрать один из двух доступных элементов `mr1: Select me` или `mr2: Select me`, то при следующем отображении радио-марка встанет у него.
+
+Пояснения
+1. Функция `do_menu` вызывается два раза:
+   - Для кнопки - по событию `on_menu`. Посредник знает, что меню нужно показывать под контролом.
+   - Для редактора нужно показывать меню возле курсора. Поэтому перехватывается `on_mouse_down`, в параметре `data` есть информация о кнопке (`if 1==data['btn']`) и положении курсора (`data['x']` и `data['y']`). Эта информация используется внутри `do_menu`, чтобы сформировать для посредника `where, dx, dy`.
+
+***
+
+# Пример 3. Трансляция диалога в вызовы dlg_proc
 Цель: трансляция кода *с оберткой* в код, состоящий только из вызовов штатного API.
 
 Примененные ключи/значения: `opts`, `gen_repro_to_file`.
