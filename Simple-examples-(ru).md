@@ -87,8 +87,8 @@ if __name__ == '__main__' :
         act_rd  = 'mr2'
         def wnen_menu(ag, tag):
             nonlocal chk, act_rd
-            chk     = not chk   if tag in ('mc1','mc3')                 else chk
-            act_rd  = 'mr1'     if tag=='mr1' else 'mr2' if tag=='mr2'  else act_rd
+            chk     = not chk   if tag in ('mc1','mc3')         else chk
+            act_rd  = tag       if tag in ('mr1','mr2','mr3')   else act_rd
             print('wnen_menu: tag=',tag)
             return None if tag=='m1' else []
         def do_menu(name, ag, data=''):
@@ -103,7 +103,7 @@ if __name__ == '__main__' :
     ,dict(cap='-')
     ,dict(cap='Radio group'                                             , en=False)
     ,dict(cap='&mr1: Select me' , tag='mr1' , cmd=wnen_menu, mark=('r' if act_rd=='mr1' else ''))
-    ,dict(cap='&mr2: Select me' , tag='mr2' , cmd=wnen_menu, mark=('r' if act_rd=='mr2' else ''))
+    ,dict(cap='&mr2: Select me' , tag='mr2' , cmd=wnen_menu, rd=(act_rd=='mr2'))
     ,dict(cap='&mr3: Select me' , tag='mr3'                             , en=False)
     ,dict(cap='-')
     ,dict(cap='&Sub', sub=
@@ -137,7 +137,7 @@ if __name__ == '__main__' :
 
 ![image](https://user-images.githubusercontent.com/7419630/53249580-79205800-36c9-11e9-9fb2-f0bfc974f282.png)
 
-Если нажать ПКМ или клавишу ![image](https://user-images.githubusercontent.com/7419630/53249711-d9af9500-36c9-11e9-9f1d-a450b5cfeab3.png) или `Shift+F10`, то под кнопкой появится локальное меню
+Если нажать ПКМ или клавишу ![image](https://user-images.githubusercontent.com/7419630/53251621-239a7a00-36ce-11e9-9eea-674eeedc1c2d.png) или `Shift+F10`, то под кнопкой появится локальное меню
 
 ![image](https://user-images.githubusercontent.com/7419630/53251181-1e88fb00-36cd-11e9-824a-24cbbdcf5673.png)
 
@@ -149,11 +149,57 @@ if __name__ == '__main__' :
 - Если выбрать первый элемент меню, диалог закроется. 
 - Если выбрать элемент `Check/mark` или `Check/ch`, то при следующем отображении *галка* появится/исчезнет.
 - Если выбрать один из двух доступных элементов `mr1: Select me` или `mr2: Select me`, то при следующем отображении радио-марка встанет у него.
+- При вызове локального меню над редактором формируется репро-код, использующий только штатные вызовы `menu_proc`.
 
 Пояснения
 1. Функция `do_menu` вызывается два раза:
    - Для кнопки - по событию `on_menu`. Посредник знает, что меню нужно показывать под контролом.
    - Для редактора нужно показывать меню возле курсора. Поэтому перехватывается `on_mouse_down`, в параметре `data` есть информация о кнопке (`if 1==data['btn']`) и положении курсора (`data['x']` и `data['y']`). Эта информация используется внутри `do_menu`, чтобы сформировать для посредника `where, dx, dy`.
+
+2. Диалог закрывается при выборе первого элемента меню, так как функция `wnen_menu` возвращает для него `None`.
+
+3. Элементы `Check/mark` и `Check/ch` выглядят и действуют похоже. Разница у них только в способе установки *галки*. Можно пользоваться любым из них. 
+   - У `Check/mark` в описателе меню задано `mark='c'` (через анализ переменной `chk`). 
+   - У `Check/ch` в описателе меню задано `ch=True` (через значение переменной `chk`).
+
+4. У радио-марок тоже есть два способа задания.
+   - У `mr1: Select me` в описателе меню задано `mark='r'` (через анализ переменной `act_rd`). 
+   - У `mr2: Select me` в описателе меню задано `rd=True` (через анализ переменной `act_rd`).
+
+5. Репро-код формируется если в метод `ag.show_menu()` передан параметр `repro_to_file`. Примерный вид репро-кода (для исходного меню примера)
+```python
+import  cudatext as app
+m24765760=app.menu_proc(0,          app.MENU_CREATE)
+m24766400=app.menu_proc(m24765760,app.MENU_ADD, caption='&Close dialog')
+m24766720=app.menu_proc(m24765760,app.MENU_ADD, caption='&Cmd un')
+app.menu_proc(m24766720,app.MENU_SET_ENABLED           , command=False)
+app.menu_proc(m24765760,app.MENU_ADD, caption='-')
+m24767360=app.menu_proc(m24765760,app.MENU_ADD, caption='&Check/mark')
+app.menu_proc(m24767360,app.MENU_SET_CHECKED           , command=True)
+m24767680=app.menu_proc(m24765760,app.MENU_ADD, caption='&Check/mark un')
+app.menu_proc(m24767680,app.MENU_SET_CHECKED           , command=True)
+app.menu_proc(m24767680,app.MENU_SET_ENABLED           , command=False)
+m24768000=app.menu_proc(m24765760,app.MENU_ADD, caption='&Check/ch')
+app.menu_proc(m24768000,app.MENU_SET_CHECKED           , command=True)
+m24768320=app.menu_proc(m24765760,app.MENU_ADD, caption='&Check/ch un')
+app.menu_proc(m24768320,app.MENU_SET_CHECKED           , command=True)
+app.menu_proc(m24768320,app.MENU_SET_ENABLED           , command=False)
+app.menu_proc(m24765760,app.MENU_ADD, caption='-')
+m24768960=app.menu_proc(m24765760,app.MENU_ADD, caption='Radio group')
+app.menu_proc(m24768960,app.MENU_SET_ENABLED           , command=False)
+m24769280=app.menu_proc(m24765760,app.MENU_ADD, caption='&mr1: Select me')
+app.menu_proc(m24769280,app.MENU_SET_CHECKED           , command=True)
+app.menu_proc(m24769280,app.MENU_SET_RADIOITEM         , command=True)
+m24769600=app.menu_proc(m24765760,app.MENU_ADD, caption='&mr2: Select me')
+m24769920=app.menu_proc(m24765760,app.MENU_ADD, caption='&mr3: Select me')
+app.menu_proc(m24769920,app.MENU_SET_ENABLED           , command=False)
+app.menu_proc(m24765760,app.MENU_ADD, caption='-')
+m24770560=app.menu_proc(m24765760,app.MENU_ADD, caption='&Sub')
+m24770880=app.menu_proc(m24770560,app.MENU_ADD, caption='Sub &1')
+app.menu_proc(m24770560,app.MENU_ADD, caption='-')
+m24771520=app.menu_proc(m24770560,app.MENU_ADD, caption='Sub &2')
+app.menu_proc(m24765760,app.MENU_SHOW                  , command='1221,251')
+```
 
 ***
 
