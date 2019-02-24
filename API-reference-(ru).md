@@ -37,8 +37,11 @@ class Smth:
 ```
 Для них перехват событий оформляется так
 ```python
+class Smth:
+    def on_menu(self, name, ag, data=''):    # Для перехвата ПКМ
+        ag.show_menu(name, [..., dict(cmd=self.m_callback, ...), ...])
 smth = Smth():
-DlgAg(ctrls=[(name,dict(..., on_change=smth.c_callback)), ...].
+DlgAg(ctrls=[(name,dict(..., on_change=smth.c_callback, on_menu=smth.on_menu, ...)].
      ,form=        dict(..., on_resize=smth.f_callback, ...)
 ```
 Либо это могу быть функции вне классов
@@ -49,7 +52,9 @@ def m_callback(ag, tag)            # Для событий от меню
 ```
 Для них перехват событий оформляется так
 ```python
-DlgAg(ctrls=[(name:dict(..., on_change=c_callback)), ...].
+def on_menu(name, ag, data=''):    # Для перехвата ПКМ
+    ag.show_menu(name, [..., dict(cmd=m_callback, ...), ...])
+DlgAg(ctrls=[(name,dict(..., on_change=c_callback, on_menu=on_menu, ...)].
      ,form=        dict(..., on_resize=f_callback, ...)
 ```
 
