@@ -1,8 +1,8 @@
 # Цели
 - Дать [объектный API](https://github.com/kvichans/cuda_kv_dlg/wiki/API-reference-(ru)) поверх процедурного штатного [dlg_proc](http://wiki.freepascal.org/CudaText_API#dlg_proc).
 - Сократить код для диалогов.
-- [Исправить](Коррекция) и [дополнить](https://github.com/kvichans/cuda_kv_dlg/wiki/Review-(ru)#Дополнительные-сервисы) возможности `dlg_proc`.
-- Избавиться от прямых вызовов `dlg_menu`. 
+- [Исправить?](Коррекция) и [дополнить](https://github.com/kvichans/cuda_kv_dlg/wiki/Review-(ru)#Дополнительные-сервисы) возможности `dlg_proc`.
+- Избавиться от прямых вызовов штатного [menu_proc](http://wiki.freepascal.org/CudaText_API#menu_proc). 
 
 # Преимущества
 
