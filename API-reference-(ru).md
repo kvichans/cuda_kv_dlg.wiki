@@ -266,12 +266,12 @@ class MyClass:
 Описание его контролов может быть таким
 ```python
 ctrls=[
- ('ste_',dict(tp='labl' ,t  = 5     ,l=5   ,w=300 ,cap=_('Enter n&ew file name:')          ))
-,('stem',dict(tp='edit' ,t  =23     ,l=5   ,w=310                                ,a='l<r>' ))
-,('sex_',dict(tp='labl' ,tid='stem' ,l=315 ,w=10  ,cap='. '                      ,a='l>r>' ))
-,('sext',dict(tp='edit' ,tid='stem' ,l=325 ,w=80                                 ,a='l>r>' ))
-,('!'   ,dict(tp='bttn' ,t  =57     ,l=235 ,w=80  ,cap=_('OK')    ,def_bt='1'    ,a='l>r>' ))
-,('-'   ,dict(tp='bttn' ,t  =57     ,l=325 ,w=80  ,cap=_('Cancel')               ,a='l>r>' ))]
+ ('ste_',dict(tp='labl' ,t  = 5     ,l=5   ,w=300 ,cap=_('Enter n&ew file name:')   ))
+,('stem',dict(tp='edit' ,t  =23     ,l=5   ,w=310                         ,a='l<r>' ))
+,('sex_',dict(tp='labl' ,tid='stem' ,l=315 ,w=10  ,cap='. '               ,a='l>r>' ))
+,('sext',dict(tp='edit' ,tid='stem' ,l=325 ,w=80                          ,a='l>r>' ))
+,('!'   ,dict(tp='bttn' ,t  =57     ,l=235 ,w=80  ,cap=_('OK'),def_bt='1' ,a='l>r>' ))
+,('-'   ,dict(tp='bttn' ,t  =57     ,l=325 ,w=80  ,cap=_('Cancel')        ,a='l>r>' ))]
 ```
 
 ***
