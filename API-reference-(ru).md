@@ -86,7 +86,7 @@ def my_callback(name, ag, data=''):
 Ожидаются следующие имена атрибутов:
 - [Свойства](http://wiki.freepascal.org/CudaText_API#Control_properties) и [события](http://wiki.freepascal.org/CudaText_API#Control_events) из API CudaText.
 - Дополнительные ключи от посредника
-   - сокращения: 
+   - сокращения имен: 
       - `tp`=`type`, 
       - `au`=`autosize`, 
       - `cols`=`columns`, 
@@ -150,6 +150,13 @@ clbx/checklistbox    btex/button_ex
       - `'al'` - выравнивание (из "", "L", "R", "C", умолчание ""),
       - `'au'` - автоподбор ширины (из True, False, умолчание False),
       - `'vi'` - видимость (из True, False, умолчание True).
+
+4. Сокращение именованных констант для значений:
+   - `ALI_CL`=`ALIGN_CLIENT`,
+   - `ALI_LF`=`ALIGN_LEFT`,
+   - `ALI_RT`=`ALIGN_RIGHT`,
+   - `ALI_TP`=`ALIGN_TOP`,
+   - `ALI_BT`=`ALIGN_BOTTOM`.
 
 ### Обработчики событий
 В штатном API все обработчики имели такие [сигнатуры](http://wiki.freepascal.org/CudaText_API#Callbacks):
