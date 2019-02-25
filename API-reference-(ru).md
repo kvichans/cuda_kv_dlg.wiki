@@ -14,7 +14,7 @@
 # Общая схема
 Вот как можно использовать посредника, чтобы показать диалог и реагировать на события в нем.
 
-1. Создать объект DlgAg, в том числе, передать ему функции для реакций на события, и вызывать его метод `def show(self, callbk_on_exit=None)`. В простых случаях этого достаточно.
+1. Создать объект DlgAg, в том числе, передать ему функции для реакций на события, и вызывать его метод `show()`. В большинстве случаяев этого достаточно.
 ```python
 DlgAg(ctrls=... # Описатель всех контролов: [(name:dict(...)), ...].
                 # Кроме атрибутов для отображения, здесь же указываются перехваты событий с контролами.
@@ -28,7 +28,8 @@ DlgAg(ctrls=... # Описатель всех контролов: [(name:dict(..
 ```
 Альтернативные описатели `vals` и `fid` добавлены для удобства - именно их чаще всего нужно будет потом менять, а *описатели изменений* имеют такой же формат как *описатели создания*. 
 
-2. Функции перехваты. 
+2. Создать функции для перехвата событий. 
+
 Это могут быть либо методы класса такого вида
 ```python
 class Smth:
@@ -59,7 +60,9 @@ DlgAg(ctrls=[(name,dict(..., on_change=c_callback, on_menu=on_menu, ...)].
      ,form=        dict(..., on_resize=f_callback, ...).show()
 ```
 
-3. Изменение состояния контролов и формы
+3. Изменение состояния контролов и формы.
+
+Внутри перехватчиков можно через методы переданного параметра `ag` (объект типа `DlgAg`) узнать подробности о состоянии контролов и формы. После этого можно закрыть диалог (вернуть `None`), ничего не менять (вернуть `[]`) или описать нужные изменения через словарь `dict(ctrls=...., form=..., vals=..., fid=...)` (ни один ключ не является обязательным), который достаточно вернуть из перехватчика.
 
 ***
 
@@ -113,27 +116,24 @@ def my_callback(name, ag, data=''):
       - `sp_lrb=2` вместо `sp_l=2,sp_r=2,sp_b=2`.
 
 ### Значения атрибутов контрола
-1. Если ожидается значение численного или логического типа, то обертка не влияет на него.
+1. Если ожидается значение численного или логического типа, то посредник ничего не меняет.
 
 2. Типы контролов, то есть значения атрибута `tp`/`type` могут писаться как в сокращенной, так и в полной  [API форме](http://wiki.freepascal.org/CudaText_API#Types_2):
-```
-labl/label           livw/listview       
-lilb/linklabel       clvw/checklistview  
-edit/edit            tabs/tabs           
-edtp/edit_pwd        clpn/colorpanel     
-sped/spinedit        imag/image          
-memo/memo            flbx/filter_listbox 
-bttn/button          flvw/filter_listview
-rdio/radio           bvel/bevel          
-chck/check           pnel/panel          
-chbt/checkbutton     grop/group          
-chgp/checkgroup      splt/splitter       
-rdgp/radiogroup      pags/pages          
-comb/combo           trvw/treeview       
-cmbr/combo_ro        edtr/editor         
-libx/listbox         stbr/statusbar      
-clbx/checklistbox    btex/button_ex      
-```
+
+| Короткое | Полное | Короткое | Полное | Короткое | Полное |
+|    --: | :--           |    --: | :--              |      --: | :--               |
+| `labl` | `label`       | `rdgp` | `radiogroup`     | `  flvw` | `filter_listview` | 
+| `lilb` | `linklabel`   | `comb` | `combo`          | `  bvel` | `bevel`           | 
+| `edit` | `edit`        | `cmbr` | `combo_ro`       | `  pnel` | `panel`           | 
+| `edtp` | `edit_pwd`    | `libx` | `listbox`        | `  grop` | `group`           | 
+| `sped` | `spinedit`    | `clbx` | `checklistbox`   | `  splt` | `splitter`        | 
+| `memo` | `memo`        | `livw` | `listview`       | `  pags` | `pages`           | 
+| `bttn` | `button`      | `clvw` | `checklistview`  | `  trvw` | `treeview`        | 
+| `rdio` | `radio`       | `tabs` | `tabs`           | `  edtr` | `editor`          | 
+| `chck` | `check`       | `clpn` | `colorpanel`     | `  stbr` | `statusbar`       | 
+| `chbt` | `checkbutton` | `imag` | `image`          | `  btex` | `button_ex`       | 
+| `chgp` | `checkgroup`  | `flbx` | `filter_listbox` |  | |
+
 3. Сложные значения.
    - `val` для `memo` можно задать как список строк (могут содержать `'\t'`).
    - `val` для `chgp`/`checkgroup` можно задать  как список из `'0'`/`'1'` или из `False`/`True`.
@@ -142,14 +142,17 @@ clbx/checklistbox    btex/button_ex
       - ([(name,width),...], [[cell,...],[cell,...],...]) 
       - в первом элементе пары заданы имена и ширины колонок
       - во втором - значения ячеек по строкам.
-   - `cols`/`columns` для `livw`/`listview` и `clvw`/`checklistview` можно задать в виде словаря с ключами
-      - `'nm'` - имя колонки,
-      - `'wd'` - ширина,
-      - `'mi'` - минимальная ширина (умолчание 0),
-      - `'ma'` - максимальная ширина (умолчание 0),
-      - `'al'` - выравнивание (из "", "L", "R", "C", умолчание ""),
-      - `'au'` - автоподбор ширины (из True, False, умолчание False),
-      - `'vi'` - видимость (из True, False, умолчание True).
+   - `cols`/`columns` для `livw`/`listview` и `clvw`/`checklistview` можно задать в виде списка словарей с ключами
+
+| Имя ключа | Тип значения | Что содержит | Умолчание |
+| --------- | ------------ | ------------ | --------- |
+| `'nm'` | строка | Имя колонки |  |
+| `'wd'` | число |  Ширина колонки |  |
+| `'mi'` | число |  Минимальная ширина | 0 |
+| `'ma'` | число |  Максимальная ширина | 0 |
+| `'al'` | "", "L", "R", "C" |  Выравнивание | "" |
+| `'au'` | True/False |  Автоподбор ширины | False |
+| `'vi'` | True/False |  Видимость | True |
 
 4. Сокращение именованных констант для значений:
    - `ALI_CL`=`ALIGN_CLIENT`,
