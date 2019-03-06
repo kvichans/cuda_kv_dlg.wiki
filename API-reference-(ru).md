@@ -44,7 +44,7 @@ class Smth:
 class Smth:
     def on_menu(self, ag, name, data=''):    # Для перехвата ПКМ
         ag.show_menu(name, [..., dict(cmd=self.m_callback, ...), ...])
-smth = Smth():
+smth = Smth()
 DlgAg(ctrls=[(name,dict(..., on_change=smth.c_callback, on_menu=smth.on_menu, ...))]
      ,form=        dict(..., on_resize=smth.f_callback, ...)
      ).show()
