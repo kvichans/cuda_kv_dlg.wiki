@@ -45,8 +45,9 @@ class Smth:
     def on_menu(self, ag, name, data=''):    # Для перехвата ПКМ
         ag.show_menu(name, [..., dict(cmd=self.m_callback, ...), ...])
 smth = Smth():
-DlgAg(ctrls=[(name,dict(..., on_change=smth.c_callback, on_menu=smth.on_menu, ...)].
-     ,form=        dict(..., on_resize=smth.f_callback, ...).show()
+DlgAg(ctrls=[(name,dict(..., on_change=smth.c_callback, on_menu=smth.on_menu, ...))]
+     ,form=        dict(..., on_resize=smth.f_callback, ...)
+     ).show()
 ```
 Либо это могу быть функции вне классов
 ```python
@@ -58,8 +59,9 @@ def m_callback(ag, tag)            # Для событий от меню
 ```python
 def on_menu(ag, name, data=''):    # Для перехвата ПКМ
     ag.show_menu(name, [..., dict(cmd=m_callback, ...), ...])
-DlgAg(ctrls=[(name,dict(..., on_change=c_callback, on_menu=on_menu, ...)].
-     ,form=        dict(..., on_resize=f_callback, ...).show()
+DlgAg(ctrls=[(name,dict(..., on_change=c_callback, on_menu=on_menu, ...))]
+     ,form=        dict(..., on_resize=f_callback, ...)
+     ).show()
 ```
 
 3. Изменение состояния контролов и формы.
