@@ -286,12 +286,15 @@ ctrls=[
 
 Посредник, то есть объект типа DlgAg, предоставляет следующие методы опросов
 ```python
+def fhandle(self)                                # Низкоуровневый указатель на форму
+def focused(self, live=True)                     # Имя активного контрола, None если такого нет
+def fattr(self, attr, defv=None, live=True)      # Один атрибут формы
+def fattrs(self, attrs=None, live=True)          # Несколько атрибутов формы
+def сhandle(self, name)                          # Низкоуровневый указатель на контрол
 def cattr(self, name, attr, defv=None, live=True)# Один атрибут одного контрола 
 def cattrs(self, name, attrs=None, live=True)    # Несколько атрибутов одного контрола
 def cval(self, name, live=True)                  # Атрибут val одного контрола
 def cvals(self, names, live=True)                # Атрибут val нескольких контролов
-def fattr(self, attr, defv=None, live=True)     # Один атрибут формы
-def fattrs(self, attrs=None, live=True)         # Несколько атрибутов формы
 ```
 Здесь
 - `name` - имя контрола из `ctrls=[('имя',dict(...)),...]`.
