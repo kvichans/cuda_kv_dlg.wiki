@@ -116,9 +116,8 @@ if __name__ == '__main__' :
             where, dx, dy   = ('dxdy', 7+data['x'], 7+data['y']) \
                                 if type(data)==dict else \
                               ('+h', 0, 0)
-            return ag.show_menu(name
-                , mn_its
-                , where, dx, dy
+            return ag.show_menu(mn_its
+                , name, where, dx, dy
                 , repro_to_file='test_ag_menu.py' if where=='dxdy' else ''
             )
         DlgAg(
