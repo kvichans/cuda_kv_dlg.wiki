@@ -34,14 +34,14 @@ DlgAg(ctrls=... # Описатель всех контролов: [(name:dict(..
 Это могут быть либо методы класса такого вида
 ```python
 class Smth:
-    def c_callback(self, name, ag, data='')  # Для событий с контролами
+    def c_callback(self, ag, name, data='')  # Для событий с контролами
     def f_callback(self, ag)                 # Для событий формы
     def m_callback(self, ag, tag)            # Для событий от меню
 ```
 Для них перехват событий оформляется так
 ```python
 class Smth:
-    def on_menu(self, name, ag, data=''):    # Для перехвата ПКМ
+    def on_menu(self, ag, name, data=''):    # Для перехвата ПКМ
         ag.show_menu(name, [..., dict(cmd=self.m_callback, ...), ...])
 smth = Smth():
 DlgAg(ctrls=[(name,dict(..., on_change=smth.c_callback, on_menu=smth.on_menu, ...)].
@@ -49,13 +49,13 @@ DlgAg(ctrls=[(name,dict(..., on_change=smth.c_callback, on_menu=smth.on_menu, ..
 ```
 Либо это могу быть функции вне классов
 ```python
-def c_callback(name, ag, data='')  # Для событий с контролами
+def c_callback(ag, name, data='')  # Для событий с контролами
 def f_callback(ag)                 # Для событий формы
 def m_callback(ag, tag)            # Для событий от меню
 ```
 Для них перехват событий оформляется так
 ```python
-def on_menu(name, ag, data=''):    # Для перехвата ПКМ
+def on_menu(ag, name, data=''):    # Для перехвата ПКМ
     ag.show_menu(name, [..., dict(cmd=m_callback, ...), ...])
 DlgAg(ctrls=[(name,dict(..., on_change=c_callback, on_menu=on_menu, ...)].
      ,form=        dict(..., on_resize=f_callback, ...).show()
@@ -77,7 +77,7 @@ DlgAg(ctrls=[('имя',dict(...)),...], form=dict(...))
 
 Еще декларативное описание применяется в обработчиках событий, чтобы изменять контролы/форму: через явный вызов `ag.update()` или через возврат словаря:
 ```python
-def my_callback(name, ag, data=''):
+def my_callback(ag, name, data=''):
     ag.update(ctrls=[('имя',dict(...)),...], form=dict(...))
     return dict(ctrls=[('имя',dict(...)),...], form=dict(...))
 ```
@@ -173,9 +173,9 @@ class MyClass:
 Нужно объявлять по разному для контролов и для формы.
 1. Для [событий контролов](http://wiki.freepascal.org/CudaText_API#Control_events) нужно использовать формат 
 ```python
-def my(name, ag, data=''):...         #function
+def my(ag, name, data=''):...         #function
 class MyClass:
-  def my(self, name, ag, data=''):... #method
+  def my(self, ag, name, data=''):... #method
 ```
 Здесь
 - name - уникальное имя контрола, который перехватил событие,
@@ -404,7 +404,7 @@ b -> h-|b|
 
 6. После изменения габаритов формы при старте посредник вызывает перехватчик события `on_resize`, если он задан.
 
-7. `CB_HIDE` - готовый перехватчик события контрола, закрывающий диалог. Его удобно назначать на атрибут `on`/`on_change` кнопок типа `Cancel`/`Close`, чтобы не писать `lambda name,ag,data='':None`.
+7. `CB_HIDE` - готовый перехватчик события контрола, закрывающий диалог. Его удобно назначать на атрибут `on`/`on_change` кнопок типа `Cancel`/`Close`, чтобы не писать `lambda ag,name,data='':None`.
 
 8. Посредник добавляет событие формы `on_exit`. Eго перехватчик указывается не в описателе формы, а параметре `on_exit` метода `DlgAg().show`. Из этого перехватчика можно опрашивать состояния контролов/формы, но нельзя их изменять, так как форма уже не отображается.
 
