@@ -18,7 +18,7 @@ if __name__ == '__main__' :
     def test_1_dlg_ag(self):
         val4edit    = 'Edit me'    # String to edit with dialog
         print('old val4edit=',val4edit)
-        def do_acts(name, ag, data=''):
+        def do_acts(ag, name, data=''):
             if name=='b1':
                 return    dict(ctrls=[('b1', dict(cap='Renamed'))]
                               ,fid='b2')
@@ -91,7 +91,7 @@ if __name__ == '__main__' :
             act_rd  = tag       if tag in ('mr1','mr2','mr3')   else act_rd
             print('wnen_menu: tag=',tag)
             return None if tag=='m1' else []
-        def do_menu(name, ag, data=''):
+        def do_menu(ag, name, data=''):
             mn_its = [0
     ,dict(cap='&Close dialog'   , tag='m1'  , cmd=wnen_menu)
     ,dict(cap='&Cmd un'         , tag='m2'  , cmd=wnen_menu             , en=False)
@@ -126,8 +126,8 @@ if __name__ == '__main__' :
                 ,('b1',dict(tp='bttn'  ,x=0,y=  0  ,w=200           ,cap='RightClick me'
                     ,on_menu=do_menu))
                 ,('m1',dict(tp='memo'  ,x=0,y= 30  ,w=200   ,h=100  ,val='RightClick \nanywhere \ninside me'
-                    ,on_mouse_down=lambda name, ag, data='':
-                        do_menu(name, ag, data) if 1==data['btn'] else 0))
+                    ,on_mouse_down=lambda ag, name, data='':
+                        do_menu(ag, name, data) if 1==data['btn'] else 0))
                   ][1:]
         ,   form=dict(cap='Demo "menu"'             ,w=200  ,h=130)
         ,   fid='b1'    # Start focus
