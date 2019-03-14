@@ -1,18 +1,4 @@
 Содержание
-- [Общая схема](#Общая-схема)
-- [Декларативные описания](#Декларативные-описания)
-   - [Описание одного контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Описание-одного-контрола)
-      - [Имена атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Имена-атрибутов-контрола)
-      - [Значения атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Значения-атрибутов-контрола)
-      - [Расчет позиции](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Расчет-позиции)
-      - [Альтернативные атрибуты для прикрепления контролов](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Альтернативные-атрибуты-для-прикрепления-контролов)
-- [Процедурный способ извлечения состояния контролов/формы](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Процедурный-способ-извлечения-состояния-контролов/формы)
-   - [Форматы извлекаемых значений](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Форматы-извлекаемых-значений)
-- [Поддержка локального меню](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Поддержка-локального-меню)
-- [Неявные опции управления](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Неявные-опции-управления)
-- [Состав API плагина](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Состав-API-плагина)
-- [Детали](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Детали)
-
 # Общая схема
 Вот как можно использовать посредника, чтобы показать диалог и реагировать на события в нем.
 
