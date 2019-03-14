@@ -1,6 +1,6 @@
 Содержание
-- [Общая схема](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Общая-схема)
-- [Декларативные описания](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Декларативные-описания)
+- [Общая схема](#Общая-схема)
+- [Декларативные описания](#Декларативные-описания)
    - [Описание одного контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Описание-одного-контрола)
       - [Имена атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Имена-атрибутов-контрола)
       - [Значения атрибутов контрола](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Значения-атрибутов-контрола)
