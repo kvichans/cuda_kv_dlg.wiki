@@ -76,7 +76,7 @@ It's always a pair like `('name', dict(...))` from a unique name and attribute d
 
 ### The names of the attributes of the control 
 The following attribute names are expected:
-- [Properties](http://wiki.freepascal.org/CudaText_API#Control_properties) [events](http://wiki.freepascal.org/CudaText_API#Control_events) from CudaText API.
+- [Properties](http://wiki.freepascal.org/CudaText_API#Control_properties) and [events](http://wiki.freepascal.org/CudaText_API#Control_events) from CudaText API.
 - Additional keys from the agent:
    - name abbreviations: 
       - `tp` = `type`, 
@@ -126,8 +126,8 @@ The following attribute names are expected:
 3. Complex values.
    - `val` for 'memo' can be specified as a list of strings (can contain '\t').
    - `val` for `chgp`/`checkgroup` can be specified as a list of `0`/`1` or `False`/`True`.
-   - `val` for `clbx` /`checklistbox` and `clvw` / `checklistview` can be specified as`(7,['0','1',...])`: 
-   the first element of the pair indicates the index of the selected element, the second - the arrangement of daws.
+   - `val` for `clbx` /`checklistbox` and `clvw` / `checklistview` can be specified as `(7,['0','1',...])`: 
+   the first element of the pair indicates the index of the selected element, the second - the list of checkmarks.
    - `items` for `livw` / `listview` and `clvw` / `checklistview` can be specified as 
       - ([(name, width),...], [[cell,...], [cell,...],...]) 
       - the first element of the pair contains names and widths of columns
@@ -137,10 +137,10 @@ The following attribute names are expected:
 
 | Key name  | Value Type        | Contains            | Default   |
 | --------- | ----------------- | ------------------- | --------- |
-| `nm`      | строка            | Column name         |           |
-| `wd`      | число             | Column widthки      |           |
-| `mi`      | число             | Minimal width       | 0         |
-| `ma`      | число             | Maximal width       | 0         |
+| `nm`      | str               | Column name         |           |
+| `wd`      | int               | Column widthки      |           |
+| `mi`      | int               | Minimal width       | 0         |
+| `ma`      | int               | Maximal width       | 0         |
 | `al`      | "", "L", "R", "C" | Alignment           | ""        |
 | `au`      | True/False        | Auto width          | False     |
 | `vi`      | True/False        | Visibility          | True      |
@@ -152,34 +152,34 @@ The following attribute names are expected:
    - `ALI_TP`=`ALIGN_TOP`,
    - `ALI_BT`=`ALIGN_BOTTOM`.
 
-### Event handler
-In the standard API, all engines had such [of signatures](http://wiki.freepascal.org/CudaText_API#Callbacks):
+### Event handlers
+In the usual API, all handlers have [such form](http://wiki.freepascal.org/CudaText_API#Callbacks):
 ```python
 def my (id_dlg, id_ctl, data="):...         #function
 class MyClass:
   def my (self, id_dlg, id_ctl, data="):... #method
 ```
-In this form, they can not be tried on in the agent. 
-It is necessary to declare differently for controls, for the form and for the menu.
-1. [Event controls](http://wiki.freepascal.org/CudaText_API#Control_events) you need to use the format 
+Such handlers cannot be used in agent.
+You need to declare handlers separately for controls, for the form and for menus.
+1. For [event controls](http://wiki.freepascal.org/CudaText_API#Control_events), you need to use the format 
 ```python
 def my (ag, name, data="):...         #function
 class MyClass:
   def my (self, ag, name, data="):... #method
 ```
-Here
-- name-unique name of the control that intercepted the event,
-- ag-copy of the intermediary,
-- data - additional information to some events, e.g. pressed keys for `on_mouse_down`.
+Here:
+- `name`: unique name of the control that handles the event,
+- `ag`: agent object,
+- `data`: additional information for some events, e.g. pressed keys for `on_mouse_down`.
 
-2. To intercept [form events](http://wiki.freepascal.org/CudaText_API#Form_events) you need to use the format
+2. For [form events](http://wiki.freepascal.org/CudaText_API#Form_events), you need to use the format
 ```python
 def my (ag, data="):...         #function
 class MyClass:
   def my (self, ag, data="):...	#method
 ```
 
-2. To trap the events menu, you need to use format (see [Support local menu](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Поддержка-локального-меню))
+2. For menu events, you need to use the format
 ```python
 def my (ag, tag):...             #function
 class MyClass:
@@ -187,16 +187,15 @@ class MyClass:
 ```
 
 ### Position calculation
-1. Added attributes `r`, `b` together with the standard attributes `x`, `w`, `y`, `h` allow you the flexibility to specify the position of controls. For example
-   - By `r` and `x`is calculated by 'w'.
-   - By `r` and `w`is calculated 'x'.
-   - By `b` and `y`is calculated by 'h'.
-   - For `b` and `h` is calculated to `y`.
+1. New attributes `r`, `b` together with the standard attributes `x`, `w`, `y`, `h` allow you the flexibility to specify the position of controls. For example
+   - by `r` and `x` - `w` is calculated.
+   - by `r` and `w` - `x` is calculated.
+   - by `b` and `y` - `h` is calculated.
+   - by `b` and `h` - `y` is calculated.
 
-2. You can configure the proxy (via the `negative_coords_reflect 'key in the` opts' parameter of the constructor) 
-   so that negative values of the `x`, `y`, `t`, `b`, `l`, `r` attributes are treated as indents from the *opposite* border of the form or other parent container. For example, 
-   - in `ctrls=[('...', dict(x=-100,r=-10))],form=dict (w=400)` will calculate `x` and `r`, so it will be `..., dict (x=300,r=390),...`,
-   - in `ctrls=[('...', dict(y=-40,b=-5))],form=dict (h=300)` will calculate `y` and `b`, so it will be `..., dict (y=260,b=295)...`.
+2. You can configure the agent (via the `negative_coords_reflect` key in the `opts` parameter of constructor) so that negative values of the `x`, `y`, `t`, `b`, `l`, `r` attributes are treated as indents from the *opposite* border of the form or other parent container. For example, 
+   - in `ctrls=[('...', dict(x=-100,r=-10))],form=dict (w=400)` - calculated `x` and `r`, so it will be `..., dict (x=300,r=390),...`,
+   - in `ctrls=[('...', dict(y=-40,b=-5))],form=dict (h=300)` - calculated `y` and `b`, so it will be `..., dict (y=260,b=295)...`.
 
 3. Some controls have a * natural * (for the platform) height. For them, you can not set the attribute 'h', it will be substituted by an intermediary. 
 In particular, this applies to 
