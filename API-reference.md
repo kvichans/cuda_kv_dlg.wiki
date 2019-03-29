@@ -60,24 +60,24 @@ Declarative description is used in the constructor
 DlgAg (ctrls=[('name', dict(...)),...], form=dict (...))
 ```
 Each control must have a unique name. All names must be different.
-In addition to these limitations of the description are completely free. If the key does not point to some control/form property, it is skipped.
+Except these limitations, descriptions are completely free in form. If the key does not refer to some control/form property, it is skipped.
 
-Another declarative description is used in event handlers to change controls/ form: via an explicit `ag.update ()` or via dictionary return:
+Another declarative description is used in event handlers to change controls/form: via an explicit `ag.update()` or via returning a dict:
 ```python
 def my_callback(ag, name, data="):
     ag.update (ctrls=[('name', dict(...)),...], form=dict (...))
     return dict (ctrls=[('name', dict(...)),...], form=dict (...))
 ```
-There is an additional restriction on* descriptions * inside handlers - you can refer only to existing controls. 
-References to new controls lead to errors. Type changes are ignored.
+There is an additional restriction for descriptions inside handlers - you can refer only to existing controls. 
+References to new controls lead to errors. Control type changes are ignored.
 
 ## Description of one control
-It's always a pair of `('name', dict(...))` from a unique name and attribute dictionary.
+It's always a pair like `('name', dict(...))` from a unique name and attribute dictionary.
 
 ### The names of the attributes of the control 
 The following attribute names are expected:
-- [Properties](http://wiki.freepascal.org/CudaText_API#Control_properties) [events](http://wiki.freepascal.org/CudaText_API#Control_events) API CudaText.
-- Additional keys from the intermediary
+- [Properties](http://wiki.freepascal.org/CudaText_API#Control_properties) [events](http://wiki.freepascal.org/CudaText_API#Control_events) from CudaText API.
+- Additional keys from the agent:
    - name abbreviations: 
       - `tp` = `type`, 
       - `au` = `autosize`, 
@@ -88,21 +88,21 @@ The following attribute names are expected:
    - to calculate position: `b`, `r`, `tid` ([details] (#Calculate-positions)),
    - to attach: `a`, `aid` ([details] (#Alternative-attributes-to-attach-controls)),
    - *distinct* names for *tricky* settings: 
-      - 'def_bt=1' instead of `ex0=1` for button, 
-      - `min_max_inc= '0.8.2'` instead of `ex0=0, ex1=8, ex2=2` for spinedit,
-      - `url='...'` instead of `ex0='...'` for linklabel,
-      - `grid=1` instead of `ex0=1` for listview,
-      - `at_bottom=1` instead of `ex0=1` for tabs 
-      - `ralign=1 `instead of` ex0=1 `for label (or'cap='>..."),
-      - `ro_mono_brd= '1.0.1'` instead of `ex0=1, ex1=0, ex2=1` for edit and memo,
+      - `def_bt=1` instead of `ex0=1` for `button`,
+      - `min_max_inc='0.8.2'` instead of `ex0=0, ex1=8, ex2=2` for `spinedit`,
+      - `url='...'` instead of `ex0='...'` for `linklabel`,
+      - `grid=1` instead of `ex0=1` for `listview`,
+      - `at_bottom=1` instead of `ex0=1` for `tabs`,
+      - `ralign=1` instead of `ex0=1` for `label` (or `cap='>...'`),
+      - `ro_mono_brd='1.0.1'` instead of `ex0=1, ex1=0, ex2=1` for `edit` and `memo`,
    - generic replacement: 
-      - `on 'instead of` `on_select` for `listview` and `treeview`, 
-      - `on 'instead of` `on_click` for `linklabel`, 
-      - `on 'instead of` `on_change` for the rest, 
-   - compression of identical: 
+      - `on` instead of `on_select` for `listview` and `treeview`, 
+      - `on` instead of `on_click` for `linklabel`, 
+      - `on` instead of `on_change` for others, 
+   - compression of similar properties: 
       - `sp_lr=2` instead of `sp_l=2, sp_r=2`, 
       - `sp_lrt=2` instead of `sp_l=2, sp_r=2, sp_t=2`, 
-      - `sp_lrb=2` instead of `sp_l=2,sp_r=2,sp_b=2`.
+      - `sp_lrb=2` instead of `sp_l=2, sp_r=2, sp_b=2`.
       
 ### Control attribute values
 1. If a value of numeric or logical type is expected, the agent does not change anything.
