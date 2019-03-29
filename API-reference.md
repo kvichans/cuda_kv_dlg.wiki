@@ -3,7 +3,7 @@ Content
 # General scheme
 Here's how you can use agent (wrapper) to show a dialog and react to events in it.
 
-1. Create an object of DlgAg, including functions for event reactions, then call its method `show()`. In most cases, this is enough.
+1. Create an object of DlgAg, including functions for event handling, then call its method `show()`. In most cases, this is enough.
 ```python
 DlgAg(ctrls=...   # Description of all controls: [(name: dict(...)),...].
                   # Attributes to show, event handlers of controls.
@@ -197,17 +197,16 @@ class MyClass:
    - in `ctrls=[('...', dict(x=-100,r=-10))],form=dict (w=400)` - calculated `x` and `r`, so it will be `..., dict (x=300,r=390),...`,
    - in `ctrls=[('...', dict(y=-40,b=-5))],form=dict (h=300)` - calculated `y` and `b`, so it will be `..., dict (y=260,b=295)...`.
 
-3. Some controls have a * natural * (for the platform) height. For them, you can not set the attribute 'h', it will be substituted by an intermediary. 
-In particular, this applies to 
-   - `bttn`  / `button`, `chbt` / `checkbutton`,
+3. Some controls have a *native* (for the OS) height. For them, don't set the attribute `h`, it will be calculated by agent. This applies to 
+   - `bttn` / `button`, `chbt` / `checkbutton`,
    - `edit`, `sped` / `spinedit`,
-   `'chck`/`check`,`rdio` / `radio`.
+   - `chck` / `check`, `rdio` / `radio`.
 
-4. The following controls cannot be set to a height, but will use *natural* height instead
+4. The following controls cannot change height, but will use *native* height instead
    - `labl` / `label`, `lilb` / `linklabel`,
-   - `cmbx`/`combo`,`cmbr` / `combo_ro`.
+   - `cmbx` / `combo`, `cmbr` / `combo_ro`.
 
-5. The `tid ' attribute indicates the name of another control. The vertical position of the control with the `tid ' attribute is selected so that the * text* is in it (not the border!) was on the same level as the text of the said control. It is assumed that both controls have * natural * heights, that is, they are not explicitly set. For example
+5. The `tid` attribute indicates the name of another control. The vertical position of the control with the `tid` attribute is selected so that the *text* (not the border!) was on the same level as the text of the referred control. It is assumed that both controls have *native* heights, that is, they are not explicitly set. For example
 
 | Description | dialog |
 | -------------- | ----------- |
@@ -217,9 +216,8 @@ In particular, this applies to
 Comments
 - The `tid` attribute can be applied to any control displaying single-line text.
 - The `tid` attribute can refer to any control that displays single-line text.
-- Alignment is performed differently depending on the platform (window Manager in Win, Linux, Mac).
-- One-time manual tuning may be required if the platform is unknown or modified. To do this, 
-   call the `Tuning vertical alignment for text into control pairs` command and move the controls to * text alignment* in the dialog
+- Alignment is performed differently depending on the platform (window manager, Win, Linux, macOS).
+- One-time manual tuning may be required if the platform is unknown to agent. To do this, call the `Tune vertical alignment for text` command of agent, and adjust the controls in the dialog.
 
 ![tuning-va](https://user-images.githubusercontent.com/7419630/53467812-c6554e80-3a68-11e9-9230-41bf33a4cdbb.png)
 
