@@ -31,7 +31,7 @@ The wrapper relieves the developer of the dialogues of the study of the details 
 and can convey the natural structure of a Python. 
 Similarly, the *backwards*, i.e. when unpacking complex values. 
 For example, for `checklistbox`, the `val` attribute passes the position of the caret and all checks in the list, 
-the core API packages this data into a string, and the broker returns it as `(sel,[ch0,ch1,...])`.
+the core API packages this data into a string, and the wrapper returns it as `(sel,[ch0,ch1,...])`.
 
 # Additional services
 
@@ -41,7 +41,7 @@ The wrapper automatically saves and restores the size/position of resizable form
 The data is stored in the `settings/plugin history.json` file.
 
 ## Consider the scaling of the OS
-The broker takes into account that the OS can scale the entire user interface.
+Wrapper takes into account that the OS can scale the entire user interface.
 The developer of the plugin asks and receives the positions and sizes as if the scale of the OS is 100%.
 
 ## Calculation of the position 
