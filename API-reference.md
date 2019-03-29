@@ -1,12 +1,12 @@
 Content
 
 # General scheme
-Here's how you can use a mediator to show a dialogue and respond to events in it.
+Here's how you can use a agent to show a dialog and respond to events in it.
 
-1. To create an object DlgAg, including transfer functions for the reactions to events and invoke its method `show()`. In most cases, this is enough.
+1. To create an object DlgAg, including transfer functions for the reactions to events, and invoke its method `show()`. In most cases, this is enough.
 ```python
 DlgAg(ctrls=...   # Description of all controls: [(name: dict(...)),...].
-                  # In addition to the attributes to display, event captures with controls are also specified here.
+                  # Attributes to display, control event captures.
      , form=...   # Dictionary of attributes of the form.
                   # Here you set the event captures with the form.
     [, vals=...]  # Dictionary of initial values for controls.
@@ -15,7 +15,8 @@ DlgAg(ctrls=...   # Description of all controls: [(name: dict(...)),...].
                   # Alternative way to set form attribute 'fid'.
      ).show()
 ```
-Alternative descriptors `vals` and `fid` have been added for convenience - they will most often need to be changed later, and *change declarations* have the same format as *creation Declaration*. 
+Alternative descriptors `vals` and `fid` have been added for convenience - they will most often need to be changed later, 
+and *change declarations* have the same format as *creation declaration*. 
 
 2. Create a function for capturing events. 
 
@@ -47,9 +48,12 @@ DlgAg (ctrls=[(name, dict(..., on_change=smth.c_callback, on_menu=smth.on_menu,.
 ```
 
 3. If you need to change the state of controls and forms.
-Inside interceptor methods through the parameter `ag` (an object of type `DlgAg`) you can explore [details about sostoyanii](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Процедурный-способ-извлечения-состояния-контролов/формы) controls and forms. You can then close the dialog (return `None`), not changing anything (return `[]`) or to describe the desired change through the return of the dictionary `dict(ctrls=..., form=..., vals=..., fid=...) ` (all keys are optional).
+Inside interceptor methods through the parameter `ag` (an object of type `DlgAg`) you can explore [details about sostoyanii](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Процедурный-способ-извлечения-состояния-контролов/формы) controls and forms. 
+You can then close the dialog (return `None`), not changing anything (return `[]`) or 
+to describe the desired change through the return of the dictionary `dict(ctrls=..., form=..., vals=..., fid=...) ` (all keys are optional).
 
-4. Can be obtained from the call `(name,vals)=ag.show` information about which control was the last to react to events (for example, the last button pressed) and the last values in the controls.
+4. Can be obtained from the call `(name,vals)=ag.show` information about which control was the last to react to events 
+(for example, the last button pressed) and the last values in the controls.
 
 ***
 # Declarative descriptions
@@ -66,7 +70,8 @@ def my_callback(ag, name, data="):
     ag.update (ctrls=[('name', dict(...)),...], form=dict (...))
     return dict (ctrls=[('name', dict(...)),...], form=dict (...))
 ```
-There is an additional restriction on* descriptions * inside handlers - you can refer only to existing controls. References to new controls lead to errors. Type changes are ignored.
+There is an additional restriction on* descriptions * inside handlers - you can refer only to existing controls. 
+References to new controls lead to errors. Type changes are ignored.
 
 ## Description of one control
 It's always a pair of `('name', dict(...))` from a unique name and attribute dictionary.
@@ -102,7 +107,7 @@ The following attribute names are expected:
       - `sp_lrb=2` instead of `sp_l=2,sp_r=2,sp_b=2`.
       
 ### Control attribute values
-1. If a value of numeric or logical type is expected, the broker does not change anything.
+1. If a value of numeric or logical type is expected, the agent does not change anything.
 
 2. Types of controls, that is, the values of the attribute `tp`/`type` can be written in both abbreviated and full [API form](http://wiki.freepascal.org/CudaText_API#Types_2):
 
@@ -123,7 +128,8 @@ The following attribute names are expected:
 3. Complex values.
    - `val` for 'memo' can be specified as a list of strings (can contain '\t').
    - `val` for `chgp`/`checkgroup` can be specified as a list of `0`/`1` or `False`/`True`.
-   - `val` for `clbx` /`checklistbox` and `clvw` / `checklistview` can be specified as`(7,['0','1',...])`: the first element of the pair indicates the index of the selected element, the second - the arrangement of daws.
+   - `val` for `clbx` /`checklistbox` and `clvw` / `checklistview` can be specified as`(7,['0','1',...])`: 
+   the first element of the pair indicates the index of the selected element, the second - the arrangement of daws.
    - `items` for `livw` / `listview` and `clvw` / `checklistview` can be specified as 
       - ([(name, width),...], [[cell,...], [cell,...],...]) 
       - the first element of the pair contains names and widths of columns
@@ -155,7 +161,7 @@ def my (id_dlg, id_ctl, data="):...         #function
 class MyClass:
   def my (self, id_dlg, id_ctl, data="):... #method
 ```
-In this form, they can not be tried on in the mediator. 
+In this form, they can not be tried on in the agent. 
 It is necessary to declare differently for controls, for the form and for the menu.
 1. [Event controls](http://wiki.freepascal.org/CudaText_API#Control_events) you need to use the format 
 ```python
@@ -189,11 +195,13 @@ class MyClass:
    - By `b` and `y`is calculated by 'h'.
    - For `b` and `h` is calculated to `y`.
 
-2. You can configure the proxy (via the `negative_coords_reflect 'key in the` opts' parameter of the constructor) so that negative values of the `x`, `y`, `t`, `b`, `l`, `r` attributes are treated as indents from the *opposite* border of the form or other parent container. For example, 
+2. You can configure the proxy (via the `negative_coords_reflect 'key in the` opts' parameter of the constructor) 
+   so that negative values of the `x`, `y`, `t`, `b`, `l`, `r` attributes are treated as indents from the *opposite* border of the form or other parent container. For example, 
    - in `ctrls=[('...', dict(x=-100,r=-10))],form=dict (w=400)` will calculate `x` and `r`, so it will be `..., dict (x=300,r=390),...`,
    - in `ctrls=[('...', dict(y=-40,b=-5))],form=dict (h=300)` will calculate `y` and `b`, so it will be `..., dict (y=260,b=295)...`.
 
-3. Some controls have a * natural * (for the platform) height. For them, you can not set the attribute 'h', it will be substituted by an intermediary. In particular, this applies to 
+3. Some controls have a * natural * (for the platform) height. For them, you can not set the attribute 'h', it will be substituted by an intermediary. 
+In particular, this applies to 
    - `bttn`  / `button`, `chbt` / `checkbutton`,
    - `edit`, `sped` / `spinedit`,
    `'chck`/`check`,`rdio` / `radio`.
@@ -204,7 +212,7 @@ class MyClass:
 
 5. The `tid ' attribute indicates the name of another control. The vertical position of the control with the `tid ' attribute is selected so that the * text* is in it (not the border!) was on the same level as the text of the said control. It is assumed that both controls have * natural * heights, that is, they are not explicitly set. For example
 
-| Description | dialogue |
+| Description | dialog |
 | -------------- | ----------- |
 | ` ...(tp= 'labl', cap='===', y=0)...(tp= 'edit', val='====', y=0)...` | ![bad](https://user-images.githubusercontent.com/7419630/52805020-b4ea6a80-3096-11e9-9ace-0880bc8cc2e7.png) |
 | ` ...(tp= 'labl', cap='===', tid='e1')...('e1', dict(tp='edit', val='====', t=0))...` | ![bad](https://user-images.githubusercontent.com/7419630/52804945-87052600-3096-11e9-9e14-4b192840abfa.png) |
@@ -213,7 +221,8 @@ Comments
 - The `tid` attribute can be applied to any control displaying single-line text.
 - The `tid` attribute can refer to any control that displays single-line text.
 - Alignment is performed differently depending on the platform (window Manager in Win, Linux, Mac).
-- One-time manual tuning may be required if the platform is unknown or modified. To do this, call the `Tuning vertical alignment for text into control pairs` command and move the controls to * text alignment* in the dialog
+- One-time manual tuning may be required if the platform is unknown or modified. To do this, 
+   call the `Tuning vertical alignment for text into control pairs` command and move the controls to * text alignment* in the dialog
 
 ![tuning-va](https://user-images.githubusercontent.com/7419630/53467812-c6554e80-3a68-11e9-9230-41bf33a4cdbb.png)
 
@@ -224,7 +233,7 @@ The standard API provides attributes for attaching a control to the control/form
 
 The use of these standard attributes gives more flexibility, but requires excessive complexity in the description.
 
-For simple cases, the broker provides two attributes `aid` and `a` with the following options:
+For simple cases, the agent provides two attributes `aid` and `a` with the following options:
 - If `aid` is specified and it points to the name of an existing control/panel, all attachments refer to it.
 - If `aid` is not specified, the attachments refer to the *nearest container*, i.e. to the form/panel.
 
@@ -269,7 +278,7 @@ ctrls=[
 ```
 
 ## Form description
-The mediator uses a dictionary `form` from the designer or specifier changes to set the properties of the form.
+The agent uses a dictionary `form` from the designer or specifier changes to set the properties of the form.
 
 Keys of this dictionary:
 - [Staff]http://wiki.freepascal.org/CudaText_API#Form_properties) names.
@@ -283,13 +292,13 @@ The value can be a substring:
    - `'resize'` - resize available.
 
 Automatic action
-- If you have interceptor events `on_resize`, the mediator changes the settings of the border to allow you to change the size.
-- If the settings allow you to change the size, the mediator considers * the original size* as * minimum* and sets (if there is no explicit `w_min '/`h_min') for the form
+- If you have interceptor events `on_resize`, the agent changes the settings of the border to allow you to change the size.
+- If the settings allow you to change the size, the agent considers * the original size* as * minimum* and sets (if there is no explicit `w_min '/`h_min') for the form
    - `w_min=w` 
    - `h_min=h`.
    
 ## Local menu support
-The mediator completely eliminates the plugin from explicit calls of the regular 'menu_proc'. Instead, the plugin proposes to use the object method `DlgAg`:
+The agent completely eliminates the plugin from explicit calls of the regular 'menu_proc'. Instead, the plugin proposes to use the object method `DlgAg`:
 
 `def show_menu(self, mn_content, name, where= '+h', dx=0, dy=0, repro_to_file=None)`
 
@@ -303,10 +312,12 @@ Here
 `where`, `dx`,`dy` - refiners of the place where the menu will be displayed.
    - If `where` is omitted or specified as `+h`, the menu will appear *under`name` control.
    - If ' where 'is set to `+w`, the menu will appear *to the right* of the`name` control.
-   - If ' where 'is specified as `dxdy`, the menu will appear at the point on the left side of the control on `dx`, from the top - on`dy`. This can be useful if you want to show the menu directly at the click location.
+   - If ' where 'is specified as `dxdy`, the menu will appear at the point on the left side of the control on `dx`, from the top - on`dy`. 
+   This can be useful if you want to show the menu directly at the click location.
 - `x`, `y` - the exact location on the screen where the menu will be displayed.
 - `ag` - optional object of DlgAg type. If it is set, interceptors can change the form through it, including simply returning a description of the changes.
-- `repro_to_file` - optional name of file without path (to be completed before the file in the temporary folder of the OS) where to write the sequence of calls `menu_proc` to reproduce the same menu without a mediator.
+- `repro_to_file` - optional name of file without path (to be completed before the file in the temporary folder of the OS) 
+   where to write the sequence of calls `menu_proc` to reproduce the same menu without a agent.
 
 ### Handle the menu
 The `mn_content` parameter is a list of dictionaries describing menu items.
@@ -326,7 +337,7 @@ Dictionary keys for one menu item:
 | `en`        | `True`/`False` | setting *unavailable* state.                                                                  | `True`      |
 | `key`       | String         |  String describing the hotkey that calls the same command as the menu item.                   | `''`        |
 
-The result from the interceptor procedure is used (if `ag` is specified) in the same way as from all reactions to events in the mediator:
+The result from the interceptor procedure is used (if `ag` is specified) in the same way as from all reactions to events in the agent:
    - you can return a new state descriptor for controls / forms,
    - you can return `False` (or empty list / dictionary) to indicate `nothing has changed`,
    - you can return `None` to indicate that the dialog should be closed.
@@ -338,7 +349,9 @@ There are two versions of control status data and a form at each time
 - *in memory*, that is the last of the given description,
 - *on the screen*, that is, the one that the user sees and changes.
 
-They can be significantly different, because between the last status update and the event interception, the user can change the text, arrange the Daw, move the carriage and focus, stretch the shape. The broker stores the state *in memory* and helps to know the state *on the screen*.
+They can be significantly different, because between the last status update and the event interception, 
+the user can change the text, arrange the Daw, move the carriage and focus, stretch the shape. 
+The agent stores the state *in memory* and helps to know the state *on the screen*.
 
 A proxy, that is, an object of type DlgAg, provides the following survey methods
 ```python
@@ -354,7 +367,7 @@ Here
 - `live` - indicates where to get the value(I): 
    - when `True` from status *on screen*,
    - if `False` from the last declarative description (*from memory*).
-- 'attr' - any of the valid control/form attributes (together with the added mediator).
+- 'attr' - any of the valid control/form attributes (together with the added agent).
 - `attrs` - list from `attr` (any enumeration). 
 - `name` - control name from `ctrls=[('name', dict(...)),...]'.
 - 'names` - list of names (any enumeration).
@@ -384,14 +397,17 @@ b - > h- / b|
 
 That is, consider negative values as indents from the right/bottom edge of the form.
 
-- `form data key` is an explicit key to store the position and size of the form in the `settings\plugin history file.json`. Without this option, the key obtained from the form header by dropping the end in parentheses will be used. 
+- `form data key` is an explicit key to store the position and size of the form in the `settings\plugin history file.json`. 
+   Without this option, the key obtained from the form header by dropping the end in parentheses will be used. 
 
-- `gen_repro_to_file` is the file name (without path) for the broadcast of the description of controls and forms in the sequence of calls `dlg_proc`. The file will be created in a folder to accommodate temporary files. The console displays the description of how to implement it, such as `exec(open(r"...\Temp\repro_ag.py", encoding="UTF-8").read ())`. 
+- `gen_repro_to_file` is the file name (without path) for the broadcast of the description of controls and forms in the sequence of calls `dlg_proc`. 
+   The file will be created in a folder to accommodate temporary files. The console displays the description of how to implement it, such as `exec(open(r"...\Temp\repro_ag.py", encoding="UTF-8").read ())`. 
 
 
 Field `ag.opts` contains a copy of the `opts` constructor parameter. You can use it to transfer focus when you close the dialog.
-   - In the default mode, the mediator will give the focus to the editor that was active when the dialog was called.
-   - If `ag.opts ['on_exit_focus_to_ed']` contains a link to an open editor, then the mediator will give it focus after closing the dialog. This can be useful if the dialog opens this editor or finds an open editor by tabs.
+   - In the default mode, the agent will give the focus to the editor that was active when the dialog was called.
+   - If `ag.opts ['on_exit_focus_to_ed']` contains a link to an open editor, then the agent will give it focus after closing the dialog. 
+   This can be useful if the dialog opens this editor or finds an open editor by tabs.
 
 ***
 
@@ -450,7 +466,9 @@ Tests / demos
 2. In the creation and modification descriptors, the `ctrls` branch can be in one of two forms 
    - as a list of pairs (name, properties): `[(name1, dict(...)), (name2, dict(...)),...]`,
    - as a dictionary of {name:property}: `a dict(name1=dict(...), name2=dict (...),...)`.
-   - Starting with Python 3.7, these descriptions match. And in previous versions they are different, because the sequence of keys in dictionaries does not coincide with the sequence of their declarations. In the dialogue that leads to a different alignment assignments of the default `tab_order`, ie changes the order of navigation between controls with Tab.
+   - Starting with Python 3.7, these descriptions match. 
+   In previous versions they are different, because the sequence of keys in dictionaries does not coincide with the sequence of their declarations. 
+   In the dialog that leads to a different alignment assignments of the default `tab_order`, ie changes the order of navigation between controls with Tab.
    - Since `tab_order` is already assigned and does not change in reactions to events, any of the forms can be used.
 
 3. If you specify the control value twice:
@@ -461,9 +479,11 @@ Tests / demos
 
 5. After changing the dimensions of the shape at the start the facilitator calls the interceptor events `on_resize`, if it is set.
 
-6. 'CB_HIDE' - ready control event interceptor that closes the dialog. It is convenient to assign it to the `on`/`on_change` attribute of the `Cancel`/`Close` buttons to avoid writing `lambda ag, name,data= None`.
+6. `CB_HIDE` - ready control event interceptor that closes the dialog. 
+   It is convenient to assign it to the `on`/`on_change` attribute of the `Cancel`/`Close` buttons to avoid writing `lambda ag, name,data= None`.
 
-7. After closing the dialog,the `(name, vals)=ag pair is returned.show`) ' describing the *reason* for closing and the last values in the controls. There are four ways to close the dialog.
+7. After closing the dialog,the `(name, vals)=ag pair is returned.show`) ' describing the *reason* for closing and the last values in the controls. 
+There are four ways to close the dialog.
 
 | Close method                          | Return `name`                                       |
 | ------------------------------------- | --------------------------------------------------- |
@@ -475,14 +495,15 @@ Tests / demos
    - If the dialog needs to be closed in response to the control event, it is enough to return `None`. The name of this control will be returned automatically.
    - If the dialog needs to be closed in response to a form/menu event, it is advisable to use explicit `ag.hide` / `ag.update` to avoid ambiguity in the return value.
 
-8. The mediator adds a form event `on_exit`. His hook is not in the specifier of the form, and the parameter `on_exit` method `DlgAg().show ()`. From this interceptor, you can query the States of controls/forms, but you cannot change them because the form is no longer displayed.
+8. The agent adds a form event `on_exit`. His hook is not in the specifier of the form, and the parameter `on_exit` method `DlgAg().show ()`. 
+From this interceptor, you can query the States of controls/forms, but you cannot change them because the form is no longer displayed.
 
-9. The mediator adds * redundant * attributes to calculate the control position. Priorities:
+9. The agent adds * redundant * attributes to calculate the control position. Priorities:
    - `tid` will block `y`,
    - pair `x`, `w` will block `r`,
    - a pair of `y`, `h` block a `b`.
 
-10. You can describe the dialogue completely re-through method `ag.reset ()`, to which pass the same parameters as in the constructor `DlgAg ()`.
+10. You can describe the dialog completely re-through method `ag.reset ()`, to which pass the same parameters as in the constructor `DlgAg ()`.
 
 11. After calling `ag.show ()` normally frees memory, so it cannot be called again. But there is a `onetime` parameter regulating this:
 ```python
@@ -495,10 +516,12 @@ ag.show()
    - `data` - the state of the`Shift`/`Ctrl`/`Alt`/` Meta` modifier keys via the presence of the characters  `s`  /  `c`  /  `a`  /  `m`  (in this sequence). 
 
 13. You can generate a repro file using the `ag` `method.gen_repro_code (fn=None)`.
-   - If you call it without parameters, the name from the constructor parameter `opts`, i.e. `opts['gen_repro_to_file']`will be used. If such a name is not specified, the generation will not take place.
+   - If you call it without parameters, the name from the constructor parameter `opts`, i.e. `opts['gen_repro_to_file']`will be used. 
+   If such a name is not specified, the generation will not take place.
    - You can specify an explicit file name (without a path).
    - You can pass `True` and the name will be used `repro_dlg_proc.py`.
    - In all cases, the previous contents of the repro file will be lost.
 
-14. Methods `ag.fhandle ()` and `ag.сhandle(name)` provide access to neskoromnyi the directions on the form/control that can come in handy to call the other functions from the standard API except `dlg_proc` and `menu_proc`: `statusbar_proc`, `listbox_proc`, `tree_proc`, etc.
+14. Methods `ag.fhandle ()` and `ag.сhandle(name)` provide access to neskoromnyi the directions on the form/control 
+that can come in handy to call the other functions from the standard API except `dlg_proc` and `menu_proc`: `statusbar_proc`, `listbox_proc`, `tree_proc`, etc.
 
