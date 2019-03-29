@@ -1,7 +1,9 @@
 # Purpose
-- Make [an object API](https://github.com/kvichans/cuda_kv_dlg/wiki/API-reference-(ru)) wrapper above the procedural API [dlg_proc](http://wiki.freepascal.org/CudaText_API#dlg_proc) and [menu_proc](http://wiki.freepascal.org/CudaText_API#menu_proc).
+- Make [an object API](https://github.com/kvichans/cuda_kv_dlg/wiki/API-reference-(ru)) 
+above the procedural API [dlg_proc](http://wiki.freepascal.org/CudaText_API#dlg_proc) 
+and [menu_proc](http://wiki.freepascal.org/CudaText_API#menu_proc).
 - Decrease the size of code for dialogs
-- (...)
+- [Fix?](Correction) and [add]
 
 # Properties
 
@@ -27,39 +29,39 @@ In the core API `dlg_proc` attribute values have a limited set of formats:
 It is often necessary to specify complex structures. 
 For example, in the `listview` table description, that is all headers and all cells, is in the `items` attribute. 
 The core API uses packaging of such complex structures into strings. 
-Wrapper relieves the developer of the dialogues of the study of the details of such a package 
+Agent relieves the developer of the dialogs of the study of the details of such a package 
 and can convey the natural structure of a Python. 
 Similarly, the *backwards*, i.e. when unpacking complex values. 
 For example, for `checklistbox`, the `val` attribute passes the position of the caret and all checks in the list, 
-the core API packages this data into a string, and wrapper returns it as `(sel,[ch0,ch1,...])`.
+the core API packages this data into a string, and agent returns it as `(sel,[ch0,ch1,...])`.
 
 # Additional services
 
 ## Restore the size of the form
-Wrapper automatically saves and restores the size/position of resizeable forms.
+Agent automatically saves and restores the size/position of resizable forms.
 
 The data is stored in the `settings/plugin history.json` file.
 
 ## Consider the scaling of the OS
-Wrapper takes into account that the OS can scale the entire user interface.
+Agent takes into account that the OS can scale the entire user interface.
 The developer of the plugin asks and receives the positions and sizes as if the scale of the OS is 100%.
 
 ## Calculation of the position 
 The core API allows you to specify only the position of the upper left point of a control and its dimensions.
 
-Wrapper allows you to flexibly set the positions of the right/lower boundary to use them 
+Agent allows you to flexibly set the positions of the right/lower boundary to use them 
 to calculate the left/upper boundary or to calculate dimensions.
 
 It is possible to use negative values for positions as indents from the *opposite* border. 
 This makes it easier to arrange controls at the right/bottom border of the form.
 
 ### Text alignment
-Wrapper provides a way to align any two controls that display single-line text so that their texts are at the same height. 
+Agent provides a way to align any two controls that display single-line text so that their texts are at the same height. 
 For example, it can be a label and an editor, or a combo and a drop-down list.
 - For a control that requires alignment, you must specify not `y`, but `tid`, indicating the name of the control, by which to align.
 
 ### Alternative anchor attributes
-In addition to the nine *complex* regular [anchor attributes](http://wiki.freepascal.org/CudaText_API#Anchors) wrapper provides two simple ones: 
+In addition to the nine *complex* regular [anchor attributes](http://wiki.freepascal.org/CudaText_API#Anchors) agent provides two simple ones: 
 - `aid` - the name of the control to which the source will be attached. If not specified, then to the nearest container. 
 - `a` - assembled from substrings - *bricks*:
    - `l>` `r>` `>>` - left/right/both control borders are attached to the right border of the container,
