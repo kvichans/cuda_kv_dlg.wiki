@@ -1,32 +1,31 @@
 Content
 
 # General scheme
-Here's how you can use a agent to show a dialog and respond to events in it.
+Here's how you can use agent (wrapper) to show a dialog and react to events in it.
 
-1. To create an object DlgAg, including transfer functions for the reactions to events, and invoke its method `show()`. In most cases, this is enough.
+1. Create an object of DlgAg, including functions for event reactions, then call its method `show()`. In most cases, this is enough.
 ```python
 DlgAg(ctrls=...   # Description of all controls: [(name: dict(...)),...].
-                  # Attributes to display, control event captures.
+                  # Attributes to show, event handlers of controls.
      , form=...   # Dictionary of attributes of the form.
-                  # Here you set the event captures with the form.
-    [, vals=...]  # Dictionary of initial values for controls.
+                  # Event handlers of the form.
+    [, vals=...]  # Dictionary with initial values of controls.
                   # Alternative way to set 'val' attributes.
-    [, fid=...]   # The name of the control for starting focus.
+    [, fid=...]   # The name of the control for initial focus.
                   # Alternative way to set form attribute 'fid'.
      ).show()
 ```
-Alternative descriptors `vals` and `fid` have been added for convenience - they will most often need to be changed later, 
-and *change declarations* have the same format as *creation declaration*. 
+Alternative descriptors `vals` and `fid` have been added for convenience - they will most often need to be changed later, and *change declarations* have the same format as *creation declaration*. 
 
-2. Create a function for capturing events. 
+2. Create a function for event handling. 
 
-These can be either functions outside of classes or methods of a class of this kind
+These can be either functions outside of classes or methods of a class.
 ```python
-def c_callback (ag, name, data=") # for events with controls
+def c_callback (ag, name, data=") # for events of controls
 def f_callback (ag, key=-1, data=") # for form events
 def m_callback (ag, tag) # for menu events
 class Smth:
-    def c_callback (self, ag, name, data=") # for events with controls
+    def c_callback (self, ag, name, data=") # for events of controls
     def f_callback (self, ag, key=-1, data=") # for form events
     def m_callback (self, ag, tag) # for menu events
 ```
@@ -48,12 +47,11 @@ DlgAg (ctrls=[(name, dict(..., on_change=smth.c_callback, on_menu=smth.on_menu,.
 ```
 
 3. If you need to change the state of controls and forms.
-Inside interceptor methods through the parameter `ag` (an object of type `DlgAg`) you can explore [details about sostoyanii](https://github.com/kvichans/cuda_kv_dlg/wiki/Lib-API-reference-%28ru%29#Процедурный-способ-извлечения-состояния-контролов/формы) controls and forms. 
-You can then close the dialog (return `None`), not changing anything (return `[]`) or 
-to describe the desired change through the return of the dictionary `dict(ctrls=..., form=..., vals=..., fid=...) ` (all keys are optional).
+Inside the agent methods, you can use parameter `ag` (an object of type `DlgAg`) to get *details about states* of controls and form.
+You can then close the dialog (return `None`), not changing anything (return `[]`) or to describe the desired change through the return of the dictionary `dict(ctrls=..., form=..., vals=..., fid=...) ` (all keys are optional).
 
-4. Can be obtained from the call `(name,vals)=ag.show` information about which control was the last to react to events 
-(for example, the last button pressed) and the last values in the controls.
+4. From the call `(name,vals)=ag.show()` you can get information about which last control reacted to events 
+(for example, the last button pressed) and can get the last values of controls.
 
 ***
 # Declarative descriptions
