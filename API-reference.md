@@ -545,8 +545,8 @@ that can use to call the other functions from the standard API: `statusbar_proc`
 
 15. Agent gives shortened synonyms for attribs: 
    `tp`/`type`, `cols`/`columns`, `au`/`autosize`, `ali`/`align`, `sto`/`tab_stop`, `tor`/`tab_order`.
-   В опросах `ag.cattr(name, attr)` и `ag.cattrs(name, attrs)` можно применять их свободно.
-   Только при запросе всех атрибутов одного контрола `ag.cattrs(name)` в возвращаемом словаре этих сокращений не будет - там будут полные имена.
+   In calls `ag.cattr(name, attr)` and `ag.cattrs(name, attrs)` you can use these synonyms.
+   But in the call (get all attribs of control) `ag.cattrs(name)` you won't get synonyms in the returned dict - full names will be there.
 
 16. Attrib `au`/`autosize` has such defaults
    - in usual API it's `True`,
