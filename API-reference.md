@@ -281,18 +281,18 @@ ctrls=[
 ```
 
 ## Form description
-The agent uses a dictionary `form` from the designer or specifier changes to set the properties of the form.
+Agent uses a dictionary `form` from the constructor or description list, to set the properties of the form.
 
 Keys of this dictionary:
 - [Core](http://wiki.freepascal.org/CudaText_API#Form_properties) form properties.
 - `fid` as synonym to `focused`.
-- Added a `frame` for the description of the boundaries of the header and the possibility to change the size. 
-This key is ignored if there is a `border`key. 
+- New key `frame` for the description of the borders, of the header, and the resizing. 
+This key is ignored if there is a `border` key. 
 The value can have substrings:
-   - `'no'` - there is no border and caption (others substring are ignored),
-   - `'min-max'` - the header has buttons to minimize / maximize the form,
-   - `'full-cap'` - show title bar with height like normal Windows,
-   - `'resize'` - resize available.
+   - `'no'` - there is no border and caption (other substrings are ignored),
+   - `'min-max'` - the header has buttons to minimize/maximize the form,
+   - `'full-cap'` - show title bar with normal height,
+   - `'resize'` - resizing is enabled.
 
 Automatic action
 - If you have event handler `on_resize`, the agent changes the settings of the border to allow resizing.
@@ -301,8 +301,8 @@ Automatic action
    - `h_min=h`.
    
 ## Local menu support
-The agent completely eliminates the plugin from explicit calls of the core `menu_proc`. 
-Instead, the plugin proposes to use `DlgAg` method
+Agent eliminates the plugin from the need to call the usual API `menu_proc`. 
+Instead, agent proposes to use `DlgAg` method
 
 `def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, repro_to_file=None)`
 
@@ -314,14 +314,14 @@ Here
 - `mn_content` - description of all menu items in a single structure (details below).
 - `name` - the name of the control, near to which will be displayed the local menu.
 - `where`, `dx`,`dy` - qualifiers of the place where the menu will be displayed.
-   - If `where` is omitted or specified as `+h`, the menu will appear *under* of the `name` control.
-   - If `where` is set to `+w`, the menu will appear *at right* of the `name` control.
-   - If `where` is specified as `dxdy`, the menu will appear at the point on the left side of the control on `dx`, from the top - on `dy`. 
+   - If `where` is omitted or specified as '+h', the menu will appear *under* the `name` control.
+   - If `where` is set to '+w', the menu will appear *at right* of the `name` control.
+   - If `where` is specified as 'dxdy', the menu will appear at offsets `dx`, `dy` from the control corner.
    This can be useful if you want to show the menu nearly at the click location.
 - `x`, `y` - the exact location on the screen where the menu will be displayed.
 - `ag` - optional object of DlgAg type. If it is set, handler can change the form through it, including simply returning a description of the changes.
-- `repro_to_file` - optional name of file without path (to be completed as the file in the OS temporary folder) 
-   where to write the sequence of calls `menu_proc` to reproduce the same menu without a agent.
+- `repro_to_file` - optional name of file without path (in the OS temporary folder) 
+   where to write the sequence of calls `menu_proc` to reproduce the same menu without the agent.
 
 ### Menu description
 The `mn_content` parameter is a list of menu item dictionaries.
