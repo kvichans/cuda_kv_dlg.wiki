@@ -9,7 +9,7 @@
 
 Примененные контролы: `label`, `edit`, `button`
 
-Примененные ключи/значения/методы: `tid`, `>`, `def_bttn`, `on`, `update`, `on_exit`, `cattr`, `cval`, `fid`.
+Примененные ключи/значения/методы: `tid`, `>`, `def_bt`, `on`, `update`, `on_exit`, `cattr`, `cval`, `fid`.
 
 Код примера:
 ```python
@@ -39,10 +39,10 @@ if __name__ == '__main__' :
             ctrls=[0
    ,('b1',dict(tp='bttn',cap='Re&name me' ,x=0  ,y=  0      ,w=200  ,on=do_acts))
    ,('l1',dict(tp='labl',cap='>he&re'     ,x=0  ,tid='e1'   ,w= 50))
-   ,('e1',dict(tp='edit',val=val4edit     ,x=50 ,t= 30      ,w=150))
+   ,('e1',dict(tp='edit',val=val4edit     ,x=50 ,y= 30      ,w=150))
    ,('b2',dict(tp='bttn',cap='Sh&ort me'  ,x=0  ,y= 60      ,w=200  ,on=do_acts))
    ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200  ,on=do_acts))
-   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200  ,on=CB_HIDE   ,def_bttn=1))
+   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200  ,on=CB_HIDE   ,def_bt=1))
    ][1:]
         ,   form=dict(cap='Try1'                  ,h=150,w=200)
         ,   fid='e1'
@@ -63,9 +63,8 @@ if __name__ == '__main__' :
 
 Пояснения
 1. Фокус на редактор при запуске диалога: `fid='e1'` в конструкторе DlgAg.
-2. *Кнопка по умолчанию*: `def_bttn=1` при перечислении контролов.
+2. *Кнопка по умолчанию*: `def_bt=1` при перечислении контролов.
 3. Автоматическое выравнивание подписи `here` и строки `Edit me`: 
-   - у редактора `e1` вместо `y` задан атрибут `t`,
    - у подписи `l1` вместо `y` задан атрибут `tid`, который указывает на `e1`.
 4. Перехват события: `on` для кнопок вместо `on_change`.
 5. Два способа обновить диалог в реакции на событие (структура описаний не зависит от способа):
@@ -136,7 +135,8 @@ if __name__ == '__main__' :
 
 ![image](https://user-images.githubusercontent.com/7419630/53249580-79205800-36c9-11e9-9fb2-f0bfc974f282.png)
 
-Если нажать ПКМ или клавишу ![image](https://user-images.githubusercontent.com/7419630/53251621-239a7a00-36ce-11e9-9eea-674eeedc1c2d.png) или `Shift+F10`, то под кнопкой появится локальное меню
+Если нажать ПКМ или клавишу ![image](https://user-images.githubusercontent.com/7419630/53251621-239a7a00-36ce-11e9-9eea-674eeedc1c2d.png) 
+или `Shift+F10`, то под кнопкой появится локальное меню
 
 ![image](https://user-images.githubusercontent.com/7419630/53251181-1e88fb00-36cd-11e9-824a-24cbbdcf5673.png)
 
@@ -153,7 +153,9 @@ if __name__ == '__main__' :
 Пояснения
 1. Функция `do_menu` вызывается два раза:
    - Для кнопки - по событию `on_menu`. Посредник знает, что меню нужно показывать под контролом.
-   - Для редактора нужно показывать меню возле курсора. Поэтому перехватывается `on_mouse_down`, в параметре `data` есть информация о кнопке (`if 1==data['btn']`) и положении курсора (`data['x']` и `data['y']`). Эта информация используется внутри `do_menu`, чтобы сформировать для посредника `where, dx, dy`.
+   - Для редактора нужно показывать меню возле курсора. 
+   Поэтому перехватывается `on_mouse_down`, в параметре `data` есть информация о кнопке (`if 1==data['btn']`) и положении курсора (`data['x']` и `data['y']`). 
+   Эта информация используется внутри `do_menu`, чтобы сформировать для посредника `where, dx, dy`.
 
 2. Диалог закрывается при выборе первого элемента меню, так как функция `wnen_menu` возвращает для него `None`.
 
@@ -217,10 +219,10 @@ if __name__ == '__main__' :
             ctrls=[0
    ,('b1',dict(tp='bttn',cap='Re&name me' ,x=0  ,y=  0      ,w=200))
    ,('l1',dict(tp='labl',cap='>he&re'     ,x=0  ,tid='e1'   ,w= 50))
-   ,('e1',dict(tp='edit',val='Edit me'    ,x=50 ,t= 30      ,w=150))
+   ,('e1',dict(tp='edit',val='Edit me'    ,x=50 ,y= 30      ,w=150))
    ,('b2',dict(tp='bttn',cap='Sh&ort me'  ,x=0  ,y= 60      ,w=200))
    ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200))
-   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200,def_bttn=1))
+   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200,def_bt=1))
    ][1:]
            ,form=dict(cap='Demo "repro-code"'   ,h=150      ,w=200)
            ,fid='e1'    # Start focus
@@ -264,7 +266,7 @@ idc=dlg_proc(idd, DLG_CTL_ADD,"button");dlg_proc(idd, DLG_CTL_PROP_SET, index=id
 idc=dlg_proc(idd, DLG_CTL_ADD,"button");dlg_proc(idd, DLG_CTL_PROP_SET, index=idc, prop={
 'name':'cl', 'x':0, 'y':120, 'w':200, 'h':25, 'cap':'Close'
 ,'tab_order':4, 'ex0':True, 'sp_l':0, 'sp_r':0, 'sp_t':0, 'sp_b':0, 'sp_a':0
-,'tp':'bttn', 'def_bttn':1})
+,'tp':'bttn', 'def_bt':1})
 
 dlg_proc(idd, DLG_PROP_SET, prop={
 'x':1126, 'y':460, 'w':221, 'h':166, 'cap':'Demo "repro-code"', 'tag':''

@@ -5,11 +5,11 @@ Purposes:
 - Demo of reaction to user actions:
    - focus moving, 
    - text changing, 
-   - caret moving. 
+   - button moving. 
 
 Used controls: `label`, `edit`, `button`
 
-Used keys/values/methods: `tid`, `>`, `def_bttn`, `on`, `update`, `on_exit`, `cattr`, `cval`, `fid`.
+Used keys/values/methods: `tid`, `>`, `def_bt`, `on`, `update`, `on_exit`, `cattr`, `cval`, `fid`.
 
 Code of example:
 ```python
@@ -39,10 +39,10 @@ if __name__ == '__main__' :
             ctrls=[0
    ,('b1',dict(tp='bttn',cap='Re&name me' ,x=0  ,y=  0      ,w=200  ,on=do_acts))
    ,('l1',dict(tp='labl',cap='>he&re'     ,x=0  ,tid='e1'   ,w= 50))
-   ,('e1',dict(tp='edit',val=val4edit     ,x=50 ,t= 30      ,w=150))
+   ,('e1',dict(tp='edit',val=val4edit     ,x=50 ,y= 30      ,w=150))
    ,('b2',dict(tp='bttn',cap='Sh&ort me'  ,x=0  ,y= 60      ,w=200  ,on=do_acts))
    ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200  ,on=do_acts))
-   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200  ,on=CB_HIDE   ,def_bttn=1))
+   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200  ,on=CB_HIDE   ,def_bt=1))
    ][1:]
         ,   form=dict(cap='Try1'                  ,h=150,w=200)
         ,   fid='e1'
@@ -63,12 +63,11 @@ After click on "Short me"
 
 Notes:
 1. Put focus on editor on dialog show: `fid='e1'` in DlgAg constructor.
-2. *Default buttton*: `def_bttn=1` in controls listing.
+2. *Default buttton*: `def_bt=1` in controls listing.
 3. Auto alignment of label `here` and text `Edit me`: 
-   - editor `e1` instead of `y` has attr `t`,
    - label `l1` instead of `y` has attr `tid`, which refers to `e1`.
 4. Handling of event: `on` for buttons instead of `on_change`.
-5. Two ways to update dialog in the event reaction (description structure don't depend on the way):
+5. Two ways to update dialog in the event handler (description structure don't depend on the way):
    - call `ag.update` with changes description (see `name=='b2'`),
    - return descriptions of changes (see `name=='b1'`).
 
@@ -76,7 +75,7 @@ Notes:
 
 # Example 2. Local menu.
 Purposes: 
-- Use the wrapper to show local menu and to react on its choices
+- Use the agent to show local menu and to react on its choices
 
 Example code
 ```python
@@ -136,24 +135,27 @@ Initial dialog look
 
 ![image](https://user-images.githubusercontent.com/7419630/53249580-79205800-36c9-11e9-9fb2-f0bfc974f282.png)
 
-If user presses right button, or hotkey ![image](https://user-images.githubusercontent.com/7419630/53251621-239a7a00-36ce-11e9-9eea-674eeedc1c2d.png) or `Shift+F10`, the local menu shows below the button
+If user presses right button, or hotkey ![image](https://user-images.githubusercontent.com/7419630/53251621-239a7a00-36ce-11e9-9eea-674eeedc1c2d.png) 
+or `Shift+F10`, the local menu shows below the button
 
 ![image](https://user-images.githubusercontent.com/7419630/53251181-1e88fb00-36cd-11e9-824a-24cbbdcf5673.png)
 
-If user presses right button inside the multi-line editor, the same menu shows a little righter/lower than cursor
+If user presses right button inside the multi-line editor, the same menu shows a little righter and lower than cursor
 
 ![image](https://user-images.githubusercontent.com/7419630/53251215-352f5200-36cd-11e9-9051-9f6b6478f2cb.png)
 
 Continuation
 - If user chooses 1st menu item, dialog closes.
-- If user chooses the item `Check/mark` or `Check/ch`, the menu checkmark toggles, on next dialog show.
+- If user chooses the item `Check/mark` or `Check/ch`, the menu checkmark toggles, on next menu show.
 - If user chooses one of the items `mr1: Select me` or `mr2: Select me`, the menu radio-checkmark will be near this item.
-- On showing local menu over the editor, the repro-code is made, which uses only usual calls `menu_proc`.
+- On showing local menu over the editor, the repro-code is made, which uses only core calls `menu_proc`.
 
 Notes:
 1. Function `do_menu` is called twice:
-   - For the button - by event `on_menu`. Wrapper knows that menu must be shown below the control.
-   - For the editor - menu must show near cursor. So the `on_mouse_down` is handled, in param `data` we have info about the button (`if 1==data['btn']`) and cursor pos (`data['x']` and `data['y']`). This info is used in `do_menu`, to make `where, dx, dy` for wrapper.
+   - For the button - by event `on_menu`. Agent knows that menu must be shown below the control.
+   - For the editor - menu must show near cursor. 
+   So the `on_mouse_down` is handled, in param `data` we have info about the button (`if 1==data['btn']`) and cursor pos (`data['x']` and `data['y']`). 
+   This info is used in `do_menu`, to make `where, dx, dy` for agent.
 
 2. Dialog is closed on choosing 1st menu item, because function `wnen_menu` returns `None`.
 
@@ -203,7 +205,7 @@ app.menu_proc(m24765760,app.MENU_SHOW                  , command='1221,251')
 ***
 
 # Example 3. Translation of dialog to dlg_proc calls.
-Purpose: translate code for wrapper into code which uses usual CudaText API.
+Purpose: translate code for agent into code which uses pure CudaText API.
 
 Used keys/values: `opts`, `gen_repro_to_file`.
 
@@ -217,10 +219,10 @@ if __name__ == '__main__' :
             ctrls=[0
    ,('b1',dict(tp='bttn',cap='Re&name me' ,x=0  ,y=  0      ,w=200))
    ,('l1',dict(tp='labl',cap='>he&re'     ,x=0  ,tid='e1'   ,w= 50))
-   ,('e1',dict(tp='edit',val='Edit me'    ,x=50 ,t= 30      ,w=150))
+   ,('e1',dict(tp='edit',val='Edit me'    ,x=50 ,y= 30      ,w=150))
    ,('b2',dict(tp='bttn',cap='Sh&ort me'  ,x=0  ,y= 60      ,w=200))
    ,('b3',dict(tp='bttn',cap='A&sk,Close' ,x=0  ,y= 90      ,w=200))
-   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200,def_bttn=1))
+   ,('cl',dict(tp='bttn',cap='Close'      ,x=0  ,y=120      ,w=200,def_bt=1))
    ][1:]
            ,form=dict(cap='Demo "repro-code"'   ,h=150      ,w=200)
            ,fid='e1'    # Start focus
@@ -264,7 +266,7 @@ idc=dlg_proc(idd, DLG_CTL_ADD,"button");dlg_proc(idd, DLG_CTL_PROP_SET, index=id
 idc=dlg_proc(idd, DLG_CTL_ADD,"button");dlg_proc(idd, DLG_CTL_PROP_SET, index=idc, prop={
 'name':'cl', 'x':0, 'y':120, 'w':200, 'h':25, 'cap':'Close'
 ,'tab_order':4, 'ex0':True, 'sp_l':0, 'sp_r':0, 'sp_t':0, 'sp_b':0, 'sp_a':0
-,'tp':'bttn', 'def_bttn':1})
+,'tp':'bttn', 'def_bt':1})
 
 dlg_proc(idd, DLG_PROP_SET, prop={
 'x':1126, 'y':460, 'w':221, 'h':166, 'cap':'Demo "repro-code"', 'tag':''
