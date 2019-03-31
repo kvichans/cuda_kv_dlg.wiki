@@ -162,7 +162,7 @@ class MyClass:
 ```
 Such handlers cannot be used in agent.
 You need to declare handlers separately for controls, for the form and for menus.
-1. For [event controls](http://wiki.freepascal.org/CudaText_API#Control_events), you need to use the format 
+1. For [control events](http://wiki.freepascal.org/CudaText_API#Control_events), you need to use the format 
 ```python
 def my (ag, name, data="):...         #function
 class MyClass:
@@ -244,8 +244,8 @@ For simple cases, the agent provides two attributes `aid` and `a` with the follo
 | `--`          | Hor. Centering        | Values of `x`,`l`,`r` are ignored, the `w` is only used     |
 | `\|\|`        | Ver. Centering        | Values of `y`,`t`,`b` are ignored, the `h` is only used     |
 
-Если у контрола задано свойство `au`/`autosize` как `True`, то для центрирования не нужны даже `w`/`h`, 
-так они будут вычисленны автоматически. 
+If control has property `au`/`autosize` as `True`, then for centering it don't even need `w`/`h`, 
+they will be calculated automatically. 
 
 | String in `a` | Control *left* edge                        | Control *right* edge                   |
 | :-----------: | ------------------------------------------ | -------------------------------------- |
@@ -402,15 +402,16 @@ b -> h - |b|
 
 That is, consider negative values as indents from the right/bottom edge of the form.
 
-- `'store_col_widths'` - указание для посредника списка имен тех контролов, 
-   для которых нужно сохранять и восстанавливать ширины колонок.
+- `'store_col_widths'` - specification of those controls names,
+   for which you need to save/restore column widths.
 
-- `'auto_stretch_col'` - указание для посредника: менять ширину одной из колонок в нескольких контролах так, 
-   чтобы при изменении ширины контрола колонки занимали его полностью. 
-   Задается в виде словаря {имя-контрола: номер-колонки}.
+- `'auto_stretch_col'` - change the width of some column in several controls,
+   so that on control resizing, columns will fill the entire control. 
+   It is dict {control_name: column_index}.
 
-- `'auto_start_col_width_on_min'` - указание для посредника списка имен тех контролов, 
-   у которых нужно при достижении минимальной ширины восстанавливать ширины колонок, как они заданы в стартовом описании.
+- `'auto_start_col_width_on_min'` - list of names of those controls,
+  for which you need to restore column widths (as they are in initial description),
+  when minimal width is reached.
 
 - `form data key` is an explicit key to store the position and size of the form in the `settings\plugin history.json`. 
    Without this option, the key obtained from the form header by dropping the end in parentheses will be used. 
@@ -542,16 +543,16 @@ ag.show()
 14. Methods `ag.fhandle ()` and `ag.сhandle(name)` provide access to lowlevel handles of the form/control 
 that can use to call the other functions from the standard API: `statusbar_proc`, `listbox_proc`, `tree_proc`, etc.
 
-15. Посредник предоставляе сокращения-синонимы для атрибутов: 
+15. Agent gives shortened synonyms for attribs: 
    `tp`/`type`, `cols`/`columns`, `au`/`autosize`, `ali`/`align`, `sto`/`tab_stop`, `tor`/`tab_order`.
    В опросах `ag.cattr(name, attr)` и `ag.cattrs(name, attrs)` можно применять их свободно.
    Только при запросе всех атрибутов одного контрола `ag.cattrs(name)` в возвращаемом словаре этих сокращений не будет - там будут полные имена.
 
-16. Атрибут `au`/`autosize` имеет разные умолчания 
-   - в штатном API это `True`,
-   - у посредника это `False`.
+16. Attrib `au`/`autosize` has such defaults
+   - in usual API it's `True`,
+   - in agent it's `False`.
 
-17. Посредник поддерживает применение атрибута `props`, который в штатном API объявлен *deprecated*. 
+17. Agent supports attrib `props`, which is *deprecated* in the CudaText API. 
 
-18. При перехвате некоторых событий (`on_resize`) нельзя закрывать форму. 
-   Попытки вернуть из перехвата `None` или вызвать `ag.hide()`/`ag.update(None)` игнорируются.
+18. On handling some events (`on_resize`) you cannot close the form. 
+   If you attempt to return `None` or call `ag.hide()`/`ag.update(None)`, it is ignored.
