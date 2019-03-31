@@ -228,44 +228,44 @@ To do this, call the `Adjust vertical alignment of control pairs by text` comman
 
 ![tuning-va](https://user-images.githubusercontent.com/7419630/53467812-c6554e80-3a68-11e9-9230-41bf33a4cdbb.png)
 
-### Alternatively, the attributes for labeling controls
-The standard API provides attributes for attaching a control to the control/form/panel borders: 
-- `sp_l`, `sp_r`, `sp_t`, `sp_b`, `sp_a` - fixed distance from the borders control to the borders of the form,
-- `a_l`,` a_r`,` a_t`,`a_b` - anchors for moving control boundaries together with other control / form
+### Alternative attribs to anchor controls
+Usual API gives attribs to anchor a control to control/form/panel borders: 
+- `sp_l`, `sp_r`, `sp_t`, `sp_b`, `sp_a` - fixed distance from the borders of control to the borders of the form,
+- `a_l`,` a_r`,` a_t`,`a_b` - anchors for moving control boundaries together with other control/form
 
-The use of these standard attributes gives more flexibility, but requires excessive complexity in the description.
+Usage of these standard attributes gives flexibility, but requires excessive complexity in the description.
 
 For simple cases, the agent provides two attributes `aid` and `a` with the following options:
-- If `aid` is specified and it points to the name of an existing control/panel, all attachments refer to it.
-- If `aid` is not specified, the attachments refer to the *nearest container*, i.e. to the form/panel.
+- If `aid` is specified and it points to the name of an existing control/panel, all anchors refer to it.
+- If `aid` is not specified, anchors refer to the *nearest container*, i.e. to the form/panel.
 
 | String in `a` |  *Whole* control      | Comment                                                     |
 | :-----------: | --------------------- | ----------------------------------------------------------- |
-| `--`          | Hor. Centering        | Values of `x`,`l`,`r` are ignored, the `w` is only used     |
-| `\|\|`        | Ver. Centering        | Values of `y`,`t`,`b` are ignored, the `h` is only used     |
+| `--`          | Horz. centering       | Values of `x`,`l`,`r` are ignored, the `w` is only used     |
+| `\|\|`        | Vert. centering       | Values of `y`,`t`,`b` are ignored, the `h` is only used     |
 
 If control has property `au`/`autosize` as `True`, then for centering it don't even need `w`/`h`, 
 they will be calculated automatically. 
 
 | String in `a` | Control *left* edge                        | Control *right* edge                   |
 | :-----------: | ------------------------------------------ | -------------------------------------- |
-| `l>`          | Attaches to the *right* edge of the form   |                                        |
-| `r>`          |                                            | Ataches to the right edge of the form  |
-| `>>`          | Attaches to the *right* edge of the form   | Ataches to the right edge of the form  |
+| `l>`          | Anchors to the *right* edge of the form    |                                        |
+| `r>`          |                                            | Anchors to the right edge of the form  |
+| `>>`          | Anchors to the *right* edge of the form    | Anchors to the right edge of the form  |
 
 | String in `a` | Control *top* edge                         | Control *bottom* edge                  |
 | :-----------: | ------------------------------------------ | ---------------------------------------|
-| `t.`          | Attaches to the *bottom* edge of the form  |                                        |
-| `b.`          |                                            | Ataches to the *left* edge of the form |
-| `..`          | Attaches to the *bottom* edge of the form  | Ataches to the *left* edge of the form |
+| `t.`          | Anchors to the *bottom* edge of the form   |                                        |
+| `b.`          |                                            | Anchors to the *left* edge of the form |
+| `..`          | Anchors to the *bottom* edge of the form   | Anchors to the *left* edge of the form |
 
-You do not need to attach to the left and top edges because this is the default behavior.
+You do not need to anchor to the left and top edges because this is the default behaviour.
 
 Example. Dialog to rename a file
 
 ![rename-start](https://user-images.githubusercontent.com/7419630/52858248-ae153380-313a-11e9-811d-799399f85478.png)
 
-should be changed in tension so
+Must be changed on resize like this
 
 ![rename-long](https://user-images.githubusercontent.com/7419630/52858289-c2593080-313a-11e9-97a9-93dad8be6898.png)
 
