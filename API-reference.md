@@ -162,7 +162,7 @@ class MyClass:
 ```
 Such handlers cannot be used in agent.
 You need to declare handlers separately for controls, for the form and for menus.
-1. For [event controls](http://wiki.freepascal.org/CudaText_API#Control_events), you need to use the format 
+1. For [control events](http://wiki.freepascal.org/CudaText_API#Control_events), you need to use the format 
 ```python
 def my (ag, name, data="):...         #function
 class MyClass:
@@ -548,9 +548,9 @@ that can use to call the other functions from the standard API: `statusbar_proc`
    В опросах `ag.cattr(name, attr)` и `ag.cattrs(name, attrs)` можно применять их свободно.
    Только при запросе всех атрибутов одного контрола `ag.cattrs(name)` в возвращаемом словаре этих сокращений не будет - там будут полные имена.
 
-16. Атрибут `au`/`autosize` имеет разные умолчания 
-   - в штатном API это `True`,
-   - у посредника это `False`.
+16. Attrib `au`/`autosize` has such defaults
+   - in usual API it's `True`,
+   - in agent it's `False`.
 
 17. Agent supports attrib `props`, which is *deprecated* in the CudaText API. 
 
