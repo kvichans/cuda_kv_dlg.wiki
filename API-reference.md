@@ -321,7 +321,7 @@ Here
 - `x`, `y` - the exact location on the screen where the menu will be displayed.
 - `ag` - optional object of DlgAg type. If it is set, handler can change the form through it, including simply returning a description of the changes.
 - `repro_to_file` - optional name of file without path (in the OS temporary folder) 
-   where to write the sequence of calls `menu_proc` to reproduce the same menu without the agent.
+   where to write the sequence of `menu_proc` calls to reproduce the same menu without the agent.
 
 ### Menu description
 The `mn_content` parameter is a list of menu item dictionaries.
@@ -329,21 +329,21 @@ Dictionary keys for one menu item:
 
 | Key name    | value Type     | what contains                                                                                | Default     |
 | :---------: | :------------: | ------------                                                                                 | :---------: |
-| `cap`       | String         | Caption. May contain "&" to specify the accelerator. If it is `-`, it is a separator.        |             |
-| `tag`       | Strnig         | String to be passed to the handler.                                                          | `''`        |
-| `cmd`       | Function       | Handler ` def(ag, tag)`, which will be called when the menu item is selected.                | `None`      |
-| `sub`       | List           | List of dictionaries for submenu items.                                                      | `[]`        |
-| `mark`      | Strnig         | Set mark:                                                                                    | ''          |
-|             |                | - If the line starts with "c" (from "check"), *checkmark* is setted.                         |             |
-|             |                | - If the string starts with "r" (from "radio"), *radiomark* is setted.                       |             |
-| `ch`        | `True`/`False` | Synonym for `mark='c'` to set *checkmark*.                                                   | `False`     |
-| `rd`        | `True`/`False` | Synonym for `mark='r'` to set *radiomark*.                                                   | `False`     |
-| `en`        | `True`/`False` | Set *unavailable* state.                                                                     | `True`      |
-| `key`       | String         | String describing the hotkey that calls the same command as the menu item.                   | `''`        |
+| `cap`       | str            | Caption. Can contain "&" to specify the accelerator. If it is `'-'`, it is a separator.    |                |
+| `tag`       | str            | String to be passed to the handler.                                                          | `''`        |
+| `cmd`       | function       | Handler `def(ag, tag)`, which will be called when the menu item is selected.                | `None`      |
+| `sub`       | list           | List of dictionaries for submenu items.                                                      | `[]`        |
+| `mark`      | str            | Set mark:                                                                                    | ''          |
+|             |                | - If the line starts with "c" (from "check"), *checkmark* is used.                         |             |
+|             |                | - If the string starts with "r" (from "radio"), *radio checkmark* is used.                       |             |
+| `ch`        | bool           | Synonym for `mark='c'` to set *checkmark*.                                                   | `False`     |
+| `rd`        | bool           | Synonym for `mark='r'` to set *radio checkmark*.                                                   | `False`     |
+| `en`        | bool           | Set *enabled* state.                                                                     | `True`      |
+| `key`       | str            | String describing the hotkey that calls the same command as the menu item.                   | `''`        |
 
 The menu handler result is used (if `ag` is specified) in the same way as from all event handlers in the agent:
    - you can return a new state descriptor for controls/forms,
-   - you can return `False` (or empty list) to indicate `nothing has changed`,
+   - you can return `False` (or `[]`) to indicate `nothing has changed`,
    - you can return `None` to indicate that the dialog should be closed.
 
 ***
