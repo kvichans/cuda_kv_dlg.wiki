@@ -343,52 +343,52 @@ Dictionary keys for one menu item:
 
 The menu handler result is used (if `ag` is specified) in the same way as from all event handlers in the agent:
    - you can return a new state descriptor for controls/forms,
-   - you can return `False` (or `[]`) to indicate `nothing has changed`,
+   - you can return `False` (or `[]` / `{}`) to indicate `nothing has changed`,
    - you can return `None` to indicate that the dialog should be closed.
 
 ***
 
-# Procedural method of extracting the state of the controls and forms
+# Procedural method of extracting the state of controls/forms
 There are two versions of control/form state data at each time
 - *in memory*, that is the last of the given description,
 - *on the screen*, that is, the one that the user sees and changes.
 
 They can be significantly different, because between the last state update and the event handling, 
-the user can change the text or checkmark, move the carets and focus, stretch the shape and so on. 
+the user can change the text or checkmark, move the carets and focus, resize the form and so on. 
 The agent stores the state *in memory* and helps to know the state *on the screen*.
 
-Agent, that is, an object of type DlgAg, provides the following survey methods
+Agent (object of type DlgAg) provides the following helper methods
 ```python
-def focused(self, live=True)                     # Name of the active control, None if no one
+def focused(self, live=True)                     # Name of the active control, None if none
 def fattr(self, attr, defv=None, live=True)      # One form attribute
 def fattrs(self, attrs=None, live=True)          # Specified (or all) form attributes
 def cattr(self, name, attr, defv=None, live=True)# One attribute of named control 
 def cattrs(self, name, attrs=None, live=True)    # Specified (or all) attributes of named control
 def val(self, name, live=True)                   # Val attribute of named control
-def vals(self, names=None, live=True)            # Val attributes of named (all) controls
+def vals(self, names=None, live=True)            # Val attributes of named (or all) controls
 ```
 Here
 - `live` - indicates where to get the value(s): 
    - if `True` from *screen* state,
    - if `False` from *memory* (the last declarative description).
 - `attr` - any of the valid control/form attribute.
-- `attrs` - list of `attr` (as any sequence). 
+- `attrs` - list of `attr` (any sequence). 
 - `name` - control name from `ctrls=[('name', dict(...)),...]'`.
-- `names` - list of names (as any sequence).
+- `names` - list of names (any sequence).
 - `defv` - the value to be returned if there is no asked attribute.
 
 ## Formats of extracted values
-1. Value formats *from memory*, that is, when polling `=***(..., live=False)`, does not change. What was specified in the description is returned.
-2. Value formats *from the screen*, that is, when polling `=***(..., live=True)`, are given to the format that the value had in the description. For example,
-   - if `val` from `memo` was set to a string, then the survey will return a string derived from the core API,
-   - if `val` in `memo` was specified by the list, the poll will return the list by processing the string from the core API,
-   - other complex values (`val`,` items`,`cols`/` columns`) are treated the same way, 
+1. Value formats *from memory*, that is, when polling `=***(..., live=False)`, do not change. What was specified in the description is returned.
+2. Value formats *from the screen*, that is, when polling `=***(..., live=True)`, are given in the format that the value had in the description. For example,
+   - if `val` from `memo` was set to a string, then the survey will return a string derived from the usual API,
+   - if `val` in `memo` was specified as list, the poll will return the list by processing the string from the usual API,
+   - other complex values (`val`, `items`, `cols` / `columns`) are treated the same way, 
    - the boolean value will be converted to `True`/`False` or to `'1'`/`'0'`.
 
 ***
 
 # Implicit management options
-Parameter `opts` object creation `DlgAg` can contain following options
+Parameter `opts` of `DlgAg` constructor can contain the following options
 
 - `negative_coords_reflect` (default `False`) - to replace the negative values of control position attributes (`w`/`h` - form sizes):
 ```
@@ -413,18 +413,18 @@ That is, consider negative values as indents from the right/bottom edge of the f
   for which you need to restore column widths (as they are in initial description),
   when minimal width is reached.
 
-- `form data key` is an explicit key to store the position and size of the form in the `settings\plugin history.json`. 
-   Without this option, the key obtained from the form header by dropping the end in parentheses will be used. 
+- `form data key` is an explicit key to store the position and size of the form in the `settings/plugin history.json`. 
+   Without this option, the key is calculated from the form caption (by dropping the end in parentheses). 
 
-- `gen_repro_to_file` is the file name (without path) for the trnslate of the description of controls and forms in the sequence of calls `dlg_proc`. 
-   The file will be created in a folder for temporary files. 
-   The console displays the description of how to execute it, such as `exec(open(r"...\Temp\repro_ag.py", encoding="UTF-8").read())`. 
+- `gen_repro_to_file` is the file name (without path) to translate the description of controls/forms in the sequence of `dlg_proc` calls. 
+   File will be created in OS temporary folder. 
+   Console shows the description of how to execute it, for example `exec(open(r"...\Temp\repro_ag.py", encoding="UTF-8").read())`. 
 
 
 Field `ag.opts` contains a copy of the `opts` constructor parameter. You can use it to transfer focus when you close the dialog.
-   - By default, the agent will give the focus to the editor that was active when the dialog was called.
-   - If `ag.opts['on_exit_focus_to_ed']` contains a handle to an open editor, then the agent will give it focus after closing the dialog. 
-   This can be useful if the dialog opens this editor or finds an open editor by tabs.
+   - By default, agent will give the focus to the editor that was active when the dialog was called.
+   - If `ag.opts['on_exit_focus_to_ed']` contains a handle to an open editor, agent will give it the focus after closing the dialog. 
+   This can be useful if the dialog opens this editor or finds an open editor from UI tabs.
 
 ***
 
