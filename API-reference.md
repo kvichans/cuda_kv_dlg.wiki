@@ -481,8 +481,8 @@ Tests/demos
    - The list can be useful if the event handler is divided into several stages, and each stage generates its own changes.
 
 2. In the creation and modification descriptors, the `ctrls` branch can be in one of two forms 
-   - as a list of pairs (name, properties): `[(name1, dict(...)), (name2, dict(...)),...]`,
-   - as a dictionary of {name:property}: `dict(name1=dict(...), name2=dict(...),...)`.
+   - list of pairs (name, properties): `[(name1, dict(...)), (name2, dict(...)),...]`,
+   - dict of {name:property}: `dict(name1=dict(...), name2=dict(...),...)`.
    - Starting with Python 3.7, these descriptions are same. 
    In previous versions they are different, because the sequence of keys in dictionaries does not coincide with the sequence of their declarations. 
    In the dialog that leads to a different alignment assignments of the default `tab_order`, ie changes the order of navigation between controls with Tab.
@@ -494,9 +494,9 @@ Tests/demos
 4. If you specify the focused control twice:
     - parameter `fid` overlaps key `fid` in `form`.
 
-5. After changing of form sizes at the start the agent calls the event handler `on_resize`, if it is.
+5. After form resizing at the start, agent calls the event handler `on_resize`, if it exists.
 
-6. `CB_HIDE` - ready control event handler that closes the dialog. 
+6. `CB_HIDE` - ready event handler that closes the dialog. 
    It is convenient to assign it to the `on`/`on_change` attribute of the `Cancel`/`Close` buttons to avoid writing `lambda ag,name,data='':None`.
 
 7. After closing the dialog, pair is retured `(name,vals)=ag.show()` describing the *reason* for closing and the last control values. 
@@ -504,7 +504,7 @@ There are four ways to close the dialog.
 
 | Close method                         | Return `name`                     |
 | ------------------------------------ | --------------------------------- |
-| User pushes `Esc`                    | `None`                            |
+| User presses `Esc`                   | `None`                            |
 | Return `None` from any handler       | Name of the last handled control  |
 | Call `ag.hide(retval)`               | `retval`                          |
 | Call `ag.update(None, retval)`       | `retval`                          |
@@ -512,36 +512,36 @@ There are four ways to close the dialog.
    - If the dialog needs to be closed in a control handler, it is enough to return `None`. The name of this control will be returned automatically.
    - If the dialog needs to be closed in a form/menu handler, it is advisable to use explicit `ag.hide`/`ag.update` to avoid ambiguity in the return value.
 
-8. The agent adds a form event `on_exit`. 
-A handler is not in the description of the form, and the parameter `on_exit` method `DlgAg().show()`. 
-From this handler, you can query controls/forms states, but you cannot change them because the form is no longer displayed.
+8. Agent adds form event `on_exit`. 
+Its handler is not in the form description, but in the `on_exit` parameter of `DlgAg().show()` method. 
+From this handler, you can get control/form states, but you cannot change them because the form is hidden.
 
-9. The agent adds *redundant* attributes to calculate the control position. Priorities:
+9. Agent adds *redundant* attributes to calculate the control position. Priorities:
    - `tid` overlaps `y`,
    - pair `x`, `w` overlaps `r`,
    - pair `y`, `h` overlaps `b`.
 
-10. You can describe the dialog completely re-through method `ag.reset()`, to which pass the same parameters as in the constructor `DlgAg()`.
+10. You can reset the description of dialog using method `ag.reset()`, pass there the same parameters as in the `DlgAg()` constructor.
 
-11. After calling `ag.show()` normally frees memory, so it cannot be called again. But there is a `onetime` parameter regulating this:
+11. After call `ag.show()` agent normally frees the memory, so dialog cannot be called again. But there is a `onetime` parameter regulating this:
 ```python
 ag.show(onetime=False)
 ag.show()
 ```
 
 12. When handling `on_key_down`/`on_key_up` events, the following parameters are passed to the `def f_callback(ag, key=-1, data='')`
-   - `key` - code of pressed/unpressed key (see `cudatext_keys.py`),
-   - `data` - the state of the `Shift`/`Ctrl`/`Alt`/`Meta` modifiers via the presence of the characters  `s`/`c`/`a`/`m` (in this sequence).
+   - `key` - code of pressed/depressed key (see `cudatext_keys.py`),
+   - `data` - the state of the `Shift`/`Ctrl`/`Alt`/`Meta` modifiers via the presence of the characters `s`/`c`/`a`/`m` (in this sequence).
 
 13. You can generate a repro-file using the method `ag.gen_repro_code(fn=None)`.
    - If you call it without parameters, the name from the constructor parameter `opts`, i.e. `opts['gen_repro_to_file']` will be used. 
-   If such a name is not specified, the generation will not take place.
+   If such name is not specified, the generation will not happen.
    - You can specify an explicit file name (without a path).
    - You can pass `True` and `repro_dlg_proc.py` will be used.
    - In all cases, the previous contents of the repro-file will be lost.
 
-14. Methods `ag.fhandle ()` and `ag.сhandle(name)` provide access to lowlevel handles of the form/control 
-that can use to call the other functions from the standard API: `statusbar_proc`, `listbox_proc`, `tree_proc`, etc.
+14. Methods `ag.fhandle ()` and `ag.сhandle(name)` provide access to low-level handles of forms/controls,
+which can be used to call other functions from the standard API: `statusbar_proc`, `listbox_proc`, `tree_proc`, etc.
 
 15. Agent gives shortened synonyms for attribs: 
    `tp`/`type`, `cols`/`columns`, `au`/`autosize`, `ali`/`align`, `sto`/`tab_stop`, `tor`/`tab_order`.
