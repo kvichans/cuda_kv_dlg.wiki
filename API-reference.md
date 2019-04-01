@@ -428,9 +428,9 @@ Field `ag.opts` contains a copy of the `opts` constructor parameter. You can use
 
 ***
 
-# Plugin parts
+# Contents of agent
 Plugin API
-1. `DlgAg` - class for creating dialogs and manipulation.
+1. `DlgAg` - class for dialogs creation and manipulation.
 ```python
 class DlgAg:
     # Init
@@ -461,23 +461,23 @@ class DlgAg:
 2. Functions of `cuda_kv_dlg` module:
    - `def version ()` - module version in the format N.N.NN, for example, `0.8.02`.
    - `def show_menu (mn_content, x, y, ag=None, repro_to_file=None)` - to display the local menu.
-   - `CB_HIDE` - control event handler to close dialog.
-   - `CBP_WODATA` - handler converter, which allow to skip parameter `data`. Can be useful to display the local menu.
-   - `def dlg_tuning_valigns()` - to call the dialog to adjust the control alignment by texts.
+   - `CB_HIDE` - to handle control event, to close dialog.
+   - `CBP_WODATA` - converter of event handler, which skips parameter `data`. Can be useful to display the local menu.
+   - `def dlg_tuning_valigns()` - to call the dialog to adjust the control alignment by text.
 
 CudaText Commands
-1. `plugin: Tuning vertical alignment for text into control pairs` - command to open a dialog where you can adjust the vertical alignment of controls by their texts.
+1. `plugin: Tuning vertical alignment for text into control pairs` - command to open a dialog where user can adjust the vertical alignment of controls by their texts.
 
 Tests/demos
-1. `cuda_kv_dlg/tests/test_dlg_ag.py` - class `TestDlgAg`, every method which is a test for the module API.
+1. `cuda_kv_dlg/tests/test_dlg_ag.py` - class `TestDlgAg`, each method is a test for the agent API.
 
 
 ***
 
-# Specific
+# Details
 1. The change descriptor that is generated in event handler can be 
-   - as a dictionary of the form `dict(ctrls=[], form={}, vals={}, fid='...')`,
-   - as a list of such dictionaries `[dict(ctrls=[], ...), dict(ctrls=[], ...),...]`, which are applied sequentially.
+   - dict like this `dict(ctrls=[], form={}, vals={}, fid='...')`,
+   - list of such dicts `[dict(ctrls=[], ...), dict(ctrls=[], ...),...]`, dicts are applied sequentially.
    - The list can be useful if the event handler is divided into several stages, and each stage generates its own changes.
 
 2. In the creation and modification descriptors, the `ctrls` branch can be in one of two forms 
