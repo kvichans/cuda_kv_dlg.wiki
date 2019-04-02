@@ -48,7 +48,7 @@ DlgAg (ctrls=[(name, dict(..., on_change=smth.c_callback, on_menu=smth.on_menu,.
 ```
 
 3. If you need to change the state of controls and forms.
-Inside the agent methods, you can use parameter `ag` (an object of type `DlgAg`) to get *details about states* of controls and form.
+Inside agent methods, you can use parameter `ag` (an object of type `DlgAg`) to get *details about states* of controls and form.
 You can then close the dialog (return `None`), not changing anything (return `[]`) or 
 to describe the desired change through the return of the dictionary `dict(ctrls=..., form=..., vals=..., fid=...) ` (all keys are optional).
 
@@ -107,7 +107,7 @@ The following attribute names are expected:
       - `sp_lrb=2` instead of `sp_l=2, sp_r=2, sp_b=2`.
       
 ### Control attribute values
-1. If a value of numeric or logical type is expected, the agent does not change anything.
+1. If a value of numeric or logical type is expected, agent does not change anything.
 
 2. Types of controls, that is, the values of the attribute `tp`/`type` can be written in both abbreviated and full [API form](http://wiki.freepascal.org/CudaText_API#Types_2):
 
@@ -235,7 +235,7 @@ Usual API gives attribs to anchor a control to control/form/panel borders:
 
 Usage of these standard attributes gives flexibility, but requires excessive complexity in the description.
 
-For simple cases, the agent provides two attributes `aid` and `a` with the following options:
+For simple cases, agent provides two attributes `aid` and `a` with the following options:
 - If `aid` is specified and it points to the name of an existing control/panel, all anchors refer to it.
 - If `aid` is not specified, anchors refer to the *nearest container*, i.e. to the form/panel.
 
@@ -295,8 +295,8 @@ The value can have substrings:
    - `'resize'` - resizing is enabled.
 
 Automatic action
-- If you have event handler `on_resize`, the agent changes the settings of the border to allow resizing.
-- If the settings allow resizing, the agent considers *the original sizes* as *minimum* and sets (if there is no explicit `w_min`/`h_min`) for the form
+- If you have event handler `on_resize`, agent changes the settings of the border to allow resizing.
+- If the settings allow resizing, agent considers *the original sizes* as *minimum* and sets (if there is no explicit `w_min`/`h_min`) for the form
    - `w_min=w` 
    - `h_min=h`.
    
@@ -355,7 +355,7 @@ There are two versions of control/form state data at each time
 
 They can be significantly different, because between the last state update and the event handling, 
 the user can change the text or checkmark, move the carets and focus, resize the form and so on. 
-The agent stores the state *in memory* and helps to know the state *on the screen*.
+Agent stores the state *in memory* and helps to know the state *on the screen*.
 
 Agent (object of type DlgAg) provides the following helper methods
 ```python
