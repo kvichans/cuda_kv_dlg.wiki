@@ -316,11 +316,11 @@ ctrls=[
 Посредник полностью избавляет плагин от явных вызовов штатного `menu_proc`. 
 Вместо них в плагине предлагается использовать метод объекта `DlgAg`
 
-`def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, repro_to_file=None)`
+`def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, cmd4all=None, repro_to_file=None)`
 
 или функцию модуля
 
-`def show_menu(mn_content, x, y, ag=None, repro_to_file=None)`
+`def show_menu(mn_content, x, y, ag=None, cmd4all=None, repro_to_file=None)`
 
 Здесь
 - `mn_content` - описатель всех элементов меню в виде одной структуры (подробности ниже).
@@ -333,6 +333,7 @@ ctrls=[
 - `x`, `y` - точное указание места на экране, где будет отображаться меню.
 - `ag` - опционный объект типа DlgAg. 
    Если он задан, то перехватчики могут изменять через него форму, в том числе просто возвращая описание изменений.
+- `cmd4all` - опционный обработчик событий меню для всех элементов.
 - `repro_to_file` - опционное имя файла без пути (будет дополнено до файла во временной папке ОС), 
    куда записать последовательность вызовов `menu_proc`, чтобы воспроизвести такое же меню без посредника.
 
@@ -468,13 +469,13 @@ class DlgAg:
     def version()
     def fhandle(self)
     def сhandle(self, name)
-    def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, repro_to_file=None)
+    def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, cmd4all=None, repro_to_file=None)
     def gen_repro_code(self, rtf=None)
 ```
 
 2. Функции модуля `cuda_kv_dlg`:
    - `def version()` - версия модуля в формате N.N.NN, например, `'0.8.02'`.
-   - `def show_menu(mn_content, x, y, ag=None, repro_to_file=None)` - отображение локального меню.
+   - `def show_menu(mn_content, x, y, ag=None, cmd4all=None, repro_to_file=None)` - отображение локального меню.
    - `CB_HIDE` - для перехвата события от контрола, чтобы закрыть диалог.
    - `CBP_WODATA` - преобразователь перехватчика событий, удаляющий параметр `data`. 
    Может быть полезен для показа локального меню.

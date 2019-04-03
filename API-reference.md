@@ -22,27 +22,27 @@ and *change declarations* have the same format as *creation declaration*.
 
 These can be either functions outside of classes or methods of a class.
 ```python
-def c_callback (ag, name, data=") # for events of controls
-def f_callback (ag, key=-1, data=") # for form events
-def m_callback (ag, tag) # for menu events
+def c_callback(ag, name, data=") # for events of controls
+def f_callback(ag, key=-1, data=") # for form events
+def m_callback(ag, tag) # for menu events
 class Smth:
-    def c_callback (self, ag, name, data=") # for events of controls
-    def f_callback (self, ag, key=-1, data=") # for form events
-    def m_callback (self, ag, tag) # for menu events
+    def c_callback(self, ag, name, data=") # for events of controls
+    def f_callback(self, ag, key=-1, data=") # for form events
+    def m_callback(self, ag, tag) # for menu events
 ```
 Interception of events is made as follows
 ```python
 def on_menu(ag, name, data="): # to intercept PCM
     ag.show_menu(name, [..., dict(cmd=m_callback,...),...])
-DlgAg (ctrls=[(name, dict(..., on_change=c_callback, on_menu=on_menu, ...))]
+DlgAg(ctrls=[(name, dict(..., on_change=c_callback, on_menu=on_menu, ...))]
      , form= dict(..., on_resize=f_callback, ...)
      ).show()
 
 class Smth:
-    def on_menu (self, ag, name, data="): # to intercept PCM
+    def on_menu(self, ag, name, data="): # to intercept PCM
         ag.show_menu(name, [..., dict(cmd=self.m_callback,...),...])
 smth = Smth()
-DlgAg (ctrls=[(name, dict(..., on_change=smth.c_callback, on_menu=smth.on_menu,...))]
+DlgAg(ctrls=[(name, dict(..., on_change=smth.c_callback, on_menu=smth.on_menu,...))]
      , form= dict(..., on_resize=smth.f_callback,...)
      ).show()
 ```
@@ -59,7 +59,7 @@ to describe the desired change through the return of the dictionary `dict(ctrls=
 # Declarative descriptions
 Declarative description is used in the constructor
 ```python
-DlgAg (ctrls=[('name', dict(...)),...], form=dict(...))
+DlgAg(ctrls=[('name', dict(...)),...], form=dict(...))
 ```
 Each control must have a unique name. All names must be different.
 Except these limitations, descriptions are completely free in form. If the key does not refer to some control/form property, it is skipped.
@@ -67,7 +67,7 @@ Except these limitations, descriptions are completely free in form. If the key d
 Another declarative description is used in event handlers to change controls/form: via an explicit `ag.update()` or via returning a dict:
 ```python
 def my_callback(ag, name, data="):
-    ag.update (ctrls=[('name', dict(...)),...], form=dict(...))
+    ag.update(ctrls=[('name', dict(...)),...], form=dict(...))
     return dict(ctrls=[('name', dict(...)),...], form=dict(...))
 ```
 There is an additional restriction for descriptions inside handlers - you can refer only to existing controls. 
@@ -79,7 +79,7 @@ It's always a pair like `('name', dict(...))` from a unique name and attribute d
 ### The names of the attributes of the control 
 The following attribute names are expected:
 - [Properties](http://wiki.freepascal.org/CudaText_API#Control_properties) and [events](http://wiki.freepascal.org/CudaText_API#Control_events) from CudaText API.
-- Additional keys from the agent:
+- Additional keys from agent:
    - name abbreviations: 
       - `tp` = `type`, 
       - `au` = `autosize`, 
@@ -158,15 +158,15 @@ In the usual API, all handlers have [such form](http://wiki.freepascal.org/CudaT
 ```python
 def my (id_dlg, id_ctl, data="):...         #function
 class MyClass:
-  def my (self, id_dlg, id_ctl, data="):... #method
+  def my(self, id_dlg, id_ctl, data="):... #method
 ```
 Such handlers cannot be used in agent.
 You need to declare handlers separately for controls, for the form and for menus.
 1. For [control events](http://wiki.freepascal.org/CudaText_API#Control_events), you need to use the format 
 ```python
-def my (ag, name, data="):...         #function
+def my(ag, name, data="):...         #function
 class MyClass:
-  def my (self, ag, name, data="):... #method
+  def my(self, ag, name, data="):... #method
 ```
 Here:
 - `name`: unique name of the control that handles the event,
@@ -175,16 +175,16 @@ Here:
 
 2. For [form events](http://wiki.freepascal.org/CudaText_API#Form_events), you need to use the format
 ```python
-def my (ag, data="):...         #function
+def my(ag, data="):...         #function
 class MyClass:
-  def my (self, ag, data="):...	#method
+  def my(self, ag, data="):...	#method
 ```
 
 3. For menu events, you need to use the format
 ```python
-def my (ag, tag):...             #function
+def my(ag, tag):...             #function
 class MyClass:
-  def my (self, ag, tag):...	    #method
+  def my(self, ag, tag):...	    #method
 ```
 
 ### Position calculation
@@ -194,7 +194,7 @@ class MyClass:
    - by `b` and `y` - `h` is calculated.
    - by `b` and `h` - `y` is calculated.
 
-2. You can configure the agent (via the `negative_coords_reflect` key in the `opts` parameter of constructor) so 
+2. You can configure agent (via the `negative_coords_reflect` key in the `opts` parameter of constructor) so 
    that negative values of the `x`, `y`, `r`, `b` attributes are treated as indents from the *opposite* border of the form or other parent container. For example, 
    - in `ctrls=[('...', dict(x=-100,r=-10))],form=dict(w=400)` - calculated `x` and `r`, 
    so it will be `..., dict(x=300,r=390),...`,
@@ -228,8 +228,8 @@ To do this, call the `Adjust vertical alignment of control pairs by text` comman
 
 ![tuning-va](https://user-images.githubusercontent.com/7419630/53467812-c6554e80-3a68-11e9-9230-41bf33a4cdbb.png)
 
-### Alternative attribs to anchor controls
-Usual API gives attribs to anchor a control to control/form/panel borders: 
+### Alternative attributes to anchor controls
+Usual API gives attributes to anchor a control to control/form/panel borders: 
 - `sp_l`, `sp_r`, `sp_t`, `sp_b`, `sp_a` - fixed distance from the borders of control to the borders of the form,
 - `a_l`,` a_r`,` a_t`,`a_b` - anchors for moving control boundaries together with other control/form
 
@@ -304,11 +304,11 @@ Automatic action
 Agent eliminates the plugin from the need to call the usual API `menu_proc`. 
 Instead, agent proposes to use `DlgAg` method
 
-`def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, repro_to_file=None)`
+`def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, cmd4all=None, repro_to_file=None)`
 
 or module function
 
-`def show_menu(mn_content, x, y, ag=None, repro_to_file=None)`
+`def show_menu(mn_content, x, y, ag=None, cmd4all=None, repro_to_file=None)`
 
 Here
 - `mn_content` - description of all menu items in a single structure (details below).
@@ -319,29 +319,31 @@ Here
    - If `where` is specified as 'dxdy', the menu will appear at offsets `dx`, `dy` from the control corner.
    This can be useful if you want to show the menu nearly at the click location.
 - `x`, `y` - the exact location on the screen where the menu will be displayed.
-- `ag` - optional object of DlgAg type. If it is set, handler can change the form through it, including simply returning a description of the changes.
+- `ag` - optional object of DlgAg type. 
+   If it is set, handler can change the form through it, including simply returning a description of the changes.
+- `cmd4all` - optional menu event handler for all items.
 - `repro_to_file` - optional name of file without path (in the OS temporary folder) 
-   where to write the sequence of `menu_proc` calls to reproduce the same menu without the agent.
+   where to write the sequence of `menu_proc` calls to reproduce the same menu without agent.
 
 ### Menu description
 The `mn_content` parameter is a list of menu item dictionaries.
 Dictionary keys for one menu item:
 
-| Key name    | value Type     | what contains                                                                                | Default     |
-| :---------: | :------------: | ------------                                                                                 | :---------: |
-| `cap`       | str            | Caption. Can contain "&" to specify the accelerator. If it is `'-'`, it is a separator.    |                |
-| `tag`       | str            | String to be passed to the handler.                                                          | `''`        |
-| `cmd`       | function       | Handler `def(ag, tag)`, which will be called when the menu item is selected.                | `None`      |
-| `sub`       | list           | List of dictionaries for submenu items.                                                      | `[]`        |
-| `mark`      | str            | Set mark:                                                                                    | ''          |
-|             |                | - If the line starts with "c" (from "check"), *checkmark* is used.                         |             |
-|             |                | - If the string starts with "r" (from "radio"), *radio checkmark* is used.                       |             |
-| `ch`        | bool           | Synonym for `mark='c'` to set *checkmark*.                                                   | `False`     |
-| `rd`        | bool           | Synonym for `mark='r'` to set *radio checkmark*.                                                   | `False`     |
-| `en`        | bool           | Set *enabled* state.                                                                     | `True`      |
-| `key`       | str            | String describing the hotkey that calls the same command as the menu item.                   | `''`        |
+| Key name    | value Type     | what contains                                                                           | Default     |
+| :---------: | :------------: | ------------                                                                            | :---------: |
+| `cap`       | str            | Caption. Can contain "&" to specify the accelerator. If it is `'-'`, it is a separator. |             |
+| `tag`       | str            | String to be passed to the handler.                                                     | `''`        |
+| `cmd`       | function       | Handler `def(ag, tag)`, which will be called when the menu item is selected.            | `None`      |
+| `sub`       | list           | List of dictionaries for submenu items.                                                 | `[]`        |
+| `mark`      | str            | Set mark:                                                                               | ''          |
+|             |                | - If the line starts with "c" (from "check"), *checkmark* is used.                      |             |
+|             |                | - If the string starts with "r" (from "radio"), *radio checkmark* is used.              |             |
+| `ch`        | bool           | Synonym for `mark='c'` to set *checkmark*.                                              | `False`     |
+| `rd`        | bool           | Synonym for `mark='r'` to set *radio checkmark*.                                        | `False`     |
+| `en`        | bool           | Set *enabled* state.                                                                    | `True`      |
+| `key`       | str            | String describing the hotkey that calls the same command as the menu item.              | `''`        |
 
-The menu handler result is used (if `ag` is specified) in the same way as from all event handlers in the agent:
+The menu handler result is used (if `ag` is specified) in the same way as from all event handlers in agent:
    - you can return a new state descriptor for controls/forms,
    - you can return `False` (or `[]` / `{}`) to indicate `nothing has changed`,
    - you can return `None` to indicate that the dialog should be closed.
@@ -428,7 +430,7 @@ Field `ag.opts` contains a copy of the `opts` constructor parameter. You can use
 
 ***
 
-# Contents of agent
+# Plugin parts
 Plugin API
 1. `DlgAg` - class for dialogs creation and manipulation.
 ```python
@@ -454,13 +456,13 @@ class DlgAg:
     def version()
     def fhandle(self)
     def chandle(self, name)
-    def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, repro_to_file=None)
+    def show_menu(self, mn_content, name, where='+h', dx=0, dy=0, cmd4all=None, repro_to_file=None)
     def gen_repro_code(self, rtf=None)
 ```
 
 2. Functions of `cuda_kv_dlg` module:
-   - `def version ()` - module version in the format N.N.NN, for example, `0.8.02`.
-   - `def show_menu (mn_content, x, y, ag=None, repro_to_file=None)` - to display the local menu.
+   - `def version()` - module version in the format N.N.NN, for example, `0.8.02`.
+   - `def show_menu(mn_content, x, y, ag=None, cmd4all=None, repro_to_file=None)` - to display the local menu.
    - `CB_HIDE` - to handle control event, to close dialog.
    - `CBP_WODATA` - converter of event handler, which skips parameter `data`. Can be useful to display the local menu.
    - `def dlg_tuning_valigns()` - to call the dialog to adjust the control alignment by text.
@@ -469,7 +471,7 @@ CudaText Commands
 1. `plugin: Tuning vertical alignment for text into control pairs` - command to open a dialog where user can adjust the vertical alignment of controls by their texts.
 
 Tests/demos
-1. `cuda_kv_dlg/tests/test_dlg_ag.py` - class `TestDlgAg`, each method is a test for the agent API.
+1. `cuda_kv_dlg/tests/test_dlg_ag.py` - class `TestDlgAg`, each method is a test for agent API.
 
 
 ***
@@ -496,7 +498,7 @@ Tests/demos
 
 5. After form resizing at the start, agent calls the event handler `on_resize`, if it exists.
 
-6. `CB_HIDE` - ready event handler that closes the dialog. 
+6. `CB_HIDE` - ready control event handler that closes the dialog. 
    It is convenient to assign it to the `on`/`on_change` attribute of the `Cancel`/`Close` buttons to avoid writing `lambda ag,name,data='':None`.
 
 7. After closing the dialog, pair is retured `(name,vals)=ag.show()` describing the *reason* for closing and the last control values. 
@@ -540,19 +542,19 @@ ag.show()
    - You can pass `True` and `repro_dlg_proc.py` will be used.
    - In all cases, the previous contents of the repro-file will be lost.
 
-14. Methods `ag.fhandle ()` and `ag.сhandle(name)` provide access to low-level handles of forms/controls,
-which can be used to call other functions from the standard API: `statusbar_proc`, `listbox_proc`, `tree_proc`, etc.
+14. Methods `ag.fhandle()` and `ag.chandle(name)` provide access to low-level handles of forms/controls,
+which can be used to call other functions from the usual API: `statusbar_proc`, `listbox_proc`, `tree_proc`, etc.
 
 15. Agent gives shortened synonyms for attribs: 
    `tp`/`type`, `cols`/`columns`, `au`/`autosize`, `ali`/`align`, `sto`/`tab_stop`, `tor`/`tab_order`.
    In calls `ag.cattr(name, attr)` and `ag.cattrs(name, attrs)` you can use these synonyms.
-   But in the call (get all attribs of control) `ag.cattrs(name)` you won't get synonyms in the returned dict - full names will be there.
+   But in the call (get all attributes of control) `ag.cattrs(name)` you won't get synonyms in the returned dict - full names will be there.
 
-16. Attrib `au`/`autosize` has such defaults
+16. Attribute `au`/`autosize` has such defaults
    - in usual API it's `True`,
    - in agent it's `False`.
 
-17. Agent supports attrib `props`, which is *deprecated* in the CudaText API. 
+17. Agent supports attribute `props`, which is *deprecated* in the usual CudaText API. 
 
 18. On handling some events (`on_resize`) you cannot close the form. 
    If you attempt to return `None` or call `ag.hide()`/`ag.update(None)`, it is ignored.
