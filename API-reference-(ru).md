@@ -122,7 +122,7 @@ def my_callback(ag, name, data=''):
 |    --:   | :--           |    --:   | :--              |      --: | :--               |
 | `labl`   | `label`       | `rdgp`   | `radiogroup`     | `  flvw` | `filter_listview` | 
 | `lilb`   | `linklabel`   | `cmbx`   | `combo`          | `  bvel` | `bevel`           | 
-| `edit`   | `edit`        | `cmbr`   | `combo_ro`       | `  pnel` | `panel`           | 
+| `edit`   | `edit`        | `cmbr`   | `combo_ro`       | `  panl` | `panel`           | 
 | `edtp`   | `edit_pwd`    | `libx`   | `listbox`        | `  grop` | `group`           | 
 | `sped`   | `spinedit`    | `clbx`   | `checklistbox`   | `  splt` | `splitter`        | 
 | `memo`   | `memo`        | `livw`   | `listview`       | `  pags` | `pages`           | 
@@ -135,7 +135,8 @@ def my_callback(ag, name, data=''):
 3. Сложные значения.
    - `val` для `memo` можно задать как список строк (могут содержать `'\t'`).
    - `val` для `chgp`/`checkgroup` можно задать  как список из `'0'`/`'1'` или из `False`/`True`.
-   - `val` для `clbx`/`checklistbox` и `clvw`/`checklistview` можно задать в виде `(7,['0','1',...])`: 
+   - `val` для `clbx`/`checklistbox` и `clvw`/`checklistview` можно задать 
+   в виде `(7,['0','1',...])` или в виде `(7,[False,True,...])`: 
    первый элемент пары указывает на индекс выделенного элемента, второй - на расстановку галок.
    - `items` для `livw`/`listview` и `clvw`/`checklistview` можно задать в виде 
       - ([(name,width),...], [[cell,...],[cell,...],...]) 

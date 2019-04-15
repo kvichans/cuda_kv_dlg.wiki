@@ -115,7 +115,7 @@ The following attribute names are expected:
 |    --:   | :--           |    --:   | :--              |      --: | :--               |
 | `labl`   | `label`       | `rdgp`   | `radiogroup`     | `  flvw` | `filter_listview` | 
 | `lilb`   | `linklabel`   | `cmbx`   | `combo`          | `  bvel` | `bevel`           | 
-| `edit`   | `edit`        | `cmbr`   | `combo_ro`       | `  pnel` | `panel`           | 
+| `edit`   | `edit`        | `cmbr`   | `combo_ro`       | `  panl` | `panel`           | 
 | `edtp`   | `edit_pwd`    | `libx`   | `listbox`        | `  grop` | `group`           | 
 | `sped`   | `spinedit`    | `clbx`   | `checklistbox`   | `  splt` | `splitter`        | 
 | `memo`   | `memo`        | `livw`   | `listview`       | `  pags` | `pages`           | 
@@ -128,7 +128,8 @@ The following attribute names are expected:
 3. Complex values.
    - `val` for `memo` can be specified as a list of strings (can contain `'\t'`).
    - `val` for `chgp`/`checkgroup` can be specified as a list of `'0'`/`'1'` or `False`/`True`.
-   - `val` for `clbx` /`checklistbox` and `clvw` / `checklistview` can be specified as `(7,['0','1',...])`: 
+   - `val` for `clbx` /`checklistbox` and `clvw` / `checklistview` can be specified 
+   as `(7,['0','1',...])` or as `(7,[False,True,...])`: 
    the first element of the pair indicates the index of the selected element, the second - the list of checkmarks.
    - `items` for `livw` / `listview` and `clvw` / `checklistview` can be specified as 
       - ([(name, width),...], [[cell,...], [cell,...],...]) 
